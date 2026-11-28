@@ -1,0 +1,25 @@
+project_name: Qwen3 Purchase Request Extractor
+slug: qwen-purchase-extractor
+event: qwen-local-hackathon-2026
+members:
+- name: Ahmed Nasir
+  github: justahmed06
+one_liner: Extracts item, quantity and priority from purchase requests as JSON.
+base_model: Qwen/Qwen3-1.7B
+training_tool: unsloth
+training_platform: colab
+method: qlora
+dataset:
+  description: Starter JSON extractor recipe; 40 training, 10 validation and 10 held-out examples.
+  size: 60
+  link: https://github.com/junaiddshaukat/finetune-anywhere/tree/5d4714e1f7c2cc129c87377990a3a58420b62ee3/recipes/json-extractor/data
+model_link: https://huggingface.co/justahmed06/qwen3-1.7b-purchase-extractor-gguf
+quantization: Q4_K_M
+runtime: Ollama
+hardware_tested: HP EliteBook laptop
+demo_video: https://www.linkedin.com/feed/update/urn:li:activity:7532518490122051584/
+repo_link: https://github.com/junaiddshaukat/finetune-anywhere
+before_after:
+  prompt: 'Please procure 7 anti-glare screen protectors. The 24-inch monitors are already installed.'
+  base_output: '{"item": "anti-glare screen protectors", "quantity": 7, "priority": "urgent"}'
+  finetuned_output: '{"item": "anti-glare screen protectors", "quantity": 7, "priority": "normal"}'
