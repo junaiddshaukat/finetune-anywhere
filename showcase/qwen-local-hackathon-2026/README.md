@@ -1,43 +1,244 @@
-# Qwen Local Hackathon 2026
+# Sauda Offline
 
-A free online hackathon organized by **Qwen Pakistan**. Build something useful with a small Qwen model. Do at least one of these: fine-tune it, quantize it, or run it locally.
+**Offline interpreter for messy WhatsApp rice-trade orders.**
+Roman Urdu · اردو · 中文 · Español → strict JSON → native order card → one-tap reply
+in the sender's language.
 
-- Kickoff: Monday 23 November 2026, on Microsoft Teams. Follow the event page for meeting details.
-- Build week: 23 to 29 November 2026.
-- Submissions close: **Saturday 28 November 2026, 23:59 PKT (18:59 UTC)**.
-- Results: Sunday 29 November 2026.
+Qwen Local Hackathon 2026 · solo entry · repo:
+<https://github.com/jdecore/sauda-offline>
 
-[Event page](https://luma.com/zymwkh7c) · [Qwen Pakistan community on WhatsApp](https://chat.whatsapp.com/KJ7NTEU86UKEdphUQI2vOP)
+> **Status: trained and evaluated on a free Colab Tesla T4 (577 s, 1.47 GiB peak),
+> and run on a Windows laptop CPU.** On the 60 held-out orders: **100% JSON-valid,
+> 93.3% all-fields-exact, 99.1 micro-F1**; laptop smoke test 4/4 at **~49 tok/s**.
+> The before/after below is a real captured output. Phone inference, the Hugging
+> Face link and the public demo post are the remaining human steps and are marked
+> PENDING; nothing is invented.
 
-## The challenge
+## What it does
 
-Pick a task you can explain and solve it with a small Qwen model. Fine-tuning is optional: running a Qwen model locally in a useful app counts. If you fine-tune, publish the model and real held-out before/after examples. Every entry needs a clear demo video and a write-up another person can follow. Use data you have permission to use and follow the base model's license.
+A Pakistani rice exporter lives in WhatsApp. One message can carry variety,
+quantity, unit, port, incoterm, deadline and payment:
 
-This is community-organized material, not an official Alibaba or Qwen team repository.
+```
+assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..
+```
 
-## Judging
+Sauda returns the same 11-key JSON every time, with `null` for anything the message
+did not say:
 
-| Criterion | Weight | Evidence |
-| --- | ---: | --- |
-| Usefulness | 25% | A real problem solved for someone |
-| Proof it works | 25% | Fine-tunes: base-versus-tuned results on held-out examples. Other entries: real test inputs and outputs |
-| Runs locally and efficiently | 25% | Runs on a normal laptop or free GPU, hardware stated |
-| Demo and write-up | 25% | Clear video and instructions another person can follow |
+```json
+{
+  "lang": "roman-urdu",
+  "buyer_country": "PK",
+  "variety": "Super Basmati",
+  "grade": null,
+  "quantity": 2,
+  "unit": "container",
+  "destination_port": "Port Qasim",
+  "incoterm": "FOB",
+  "deadline": "2026-12-31",
+  "payment": null,
+  "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."
+}
+```
 
-Winners need a ModelScope account to receive rewards.
+Then an NSH app draws the order card and offers three **canned** replies
+(confirm / ask price / propose date) in the sender's language. No cloud, no account,
+no API key: llama.cpp on localhost, airplane mode on.
 
-## Submit
+## Why we built it
 
-Follow [the submission guide](../README.md#submit-your-model), using `showcase/qwen-local-hackathon-2026/your-slug/`. Open one PR containing only your entry folder. A demo video is required. Post it publicly on LinkedIn or X, tag M Junaid and Qwen Pakistan, use #QwenLocalHackathon, and put the post link in `demo_video`. A public model link is required only if you fine-tuned.
+A 0.8B model that chats nicely is not an order system. The task is deliberately
+narrow: a fixed schema, a closed vocabulary, and `null` discipline. Fine-tuning is
+what turns a general chat model into something that emits the same 11 keys and
+refuses to guess a quantity.
 
-After opening the PR, fill the submission form shared in the WhatsApp group and on the event page. An entry needs both the PR and the form. Do not commit model weights or files over 5 MB.
+The triangle behind the demo, with sources and dates in
+[`docs/sources.md`](https://github.com/jdecore/sauda-offline/blob/main/docs/sources.md):
 
-Eligibility uses the PR's creation time. The closing minute is inclusive: PRs at or after 19:00:00 UTC are late. Late entries are welcome, receive a `late` label and are not judged. You can move them to `community/` instead. No stars or follows are required.
+- Pakistan sells rice to **China** and **Spain**.
+- China shares rice **science** with **Colombia** (Tolima, Ibagué), not rice trade.
+- This project was built from **Colombia**; coffee is the return leg.
 
-## Entries
+Sauda does **not** claim that Colombia imports Pakistani rice.
 
-<!-- SHOWCASE:START -->
+## Dataset
 
-No submissions yet. Be the first to share a model you trained and ran locally.
+- **1000 rows**, fully synthetic, generated by `scripts/gen_dataset.py` with seed
+  `3407`. No scraped chats, no customer records, MIT with the repo.
+- Splits: **900 train / 40 valid / 60 eval**, exact mix 40% Roman Urdu, 20% Urdu
+  script, 20% Chinese, 20% Spanish (Spain 3/4, Mexico 1/4).
+- `eval.jsonl` is disjoint from train/valid **by prompt**; 1000 unique prompts.
+- `python scripts/validate_data.py` → `OK: 100% schema-valid, splits disjoint`.
+- Spanish `MX` orders always use `destination_port: null`, because the closed port
+  vocabulary has no Mexican port and the generator never invents one.
+- Style: typos, abbreviations, voice-note rambling, code-switching; vocabulary is
+  the closed list in `schema/order.schema.json`.
+- Public link: <https://github.com/jdecore/sauda-offline/tree/main/data>
 
-<!-- SHOWCASE:END -->
+## Training
+
+- Base: `Qwen3.5-0.8B` — `unsloth/Qwen3.5-0.8B`, fallback `Qwen/Qwen3.5-0.8B`.
+- Tool/platform: **Unsloth** on a free **Colab T4**.
+- Method: **LoRA** `r=16`, `alpha=16`, dropout 0, targets
+  `q_proj/k_proj/v_proj/o_proj/gate_proj/up_proj/down_proj`,
+  `use_gradient_checkpointing="unsloth"`.
+- SFT: 2 epochs, batch 2, grad-accum 4, lr `2e-4`, warmup 5, `adamw_8bit`,
+  seed `3407`, `max_seq_length=1024`, packing off.
+- Thinking disabled everywhere: the chat template is prefixed with
+  `{% set enable_thinking = false %}` and every call/pass passes
+  `enable_thinking=False`; llama-server uses `--chat-template-kwargs`.
+- Export: `save_pretrained_gguf(..., quantization_method="q4_k_m")`, with a
+  merge → `convert_hf_to_gguf.py` → `llama-quantize Q4_K_M` fallback.
+- Notebook: <https://github.com/jdecore/sauda-offline/blob/main/notebooks/train_sauda.ipynb>
+  (upload to Colab, T4, Run all).
+
+**Measured in run `sauda-20261128-015105`:** 577.3 s on a Tesla T4, peak
+**1.47 GiB**, train loss **0.3211**, stack Unsloth 2026.11.12 / torch 2.14.1 /
+transformers 5.2.0 / trl 0.22.2 / peft 0.21.2. The exact settings are in
+`results/run.json`; the base revision is whatever Unsloth resolved at load time,
+not a hard-coded hash.
+
+## Run it locally
+
+```bash
+# 1. Get the quantized model (public, no login)
+curl -L -o Qwen3.5-0.8B.Q4_K_M.gguf \
+  "https://huggingface.co/YOUR-USER/sauda-qwen3.5-0.8b-rice-trade/resolve/main/Qwen3.5-0.8B.Q4_K_M.gguf"
+
+# 2. Start llama.cpp with thinking disabled and CORS for the web app
+bash scripts/run_laptop.sh Qwen3.5-0.8B.Q4_K_M.gguf
+# Windows: .\scripts\run_laptop.ps1 -Model Qwen3.5-0.8B.Q4_K_M.gguf
+
+# 3. One order per language; asserts schema-shaped JSON
+bash scripts/smoke.sh        # Windows: .\scripts\smoke.ps1
+```
+
+Runtime: **llama.cpp**; quant **Q4_K_M**, **547 MB** (522 MiB); context **2048** on
+the laptop, **1024** on the phone; payload temperature `0.2`, `max_tokens` 400;
+system prompt is the fixed Sauda prompt in
+`schema/order.schema.json`/`app/lib/order.ts`.
+Inference RAM: PENDING a real measurement (see `results/metrics.md`). Phone
+instructions:
+[`docs/termux-android.md`](https://github.com/jdecore/sauda-offline/blob/main/docs/termux-android.md).
+
+App (mock mode works before the GGUF exists):
+
+```bash
+cd app
+nsh run --target web        # 127.0.0.1:8790
+nsh test                    # 5 tests, no model needed
+nsh package --target web
+```
+
+## Before and after
+
+Same held-out prompt, greedy decoding (temperature 0), thinking disabled. This
+prompt is row 5 of `data/eval.jsonl`, which is not in train/valid.
+
+**Prompt**
+
+```
+assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..
+```
+
+**Reference (what the dataset says is correct)**
+
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
+```
+
+**Base Qwen3.5-0.8B** — real output, invalid for the contract:
+
+````
+```json
+{
+  "order": {
+    "type": "rice-trade",
+    "location": "qasim port",
+    "date": "31 december",
+    "condition": "market tight",
+    "quantity": "2 containers",
+    "product": "super basmati"
+  }
+}
+```
+````
+
+**Fine-tuned Sauda Q4_K_M** — real output, exact match:
+
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
+```
+
+How it is judged: JSON validity, all-fields-exact, and field-level micro-F1 after
+normalizing numbers, units and case; failures stay in the percentages.
+
+## Measured results
+
+All 60 held-out orders, greedy decoding, thinking disabled.
+
+| Metric | Base | Fine-tuned |
+|---|---|---|
+| JSON valid | 0.0% | **100.0%** |
+| All fields exact | 0.0% | **93.3%** |
+| Field micro-F1 | 7.9 | **99.1** |
+
+| Language | Rows | All fields exact | Micro-F1 |
+|---|---:|---:|---:|
+| roman-urdu | 24 | 0% → **100%** | 5.0 → **100.0** |
+| urdu | 12 | 0% → **100%** | 8.0 → **100.0** |
+| zh | 12 | 0% → **100%** | 13.2 → **100.0** |
+| es | 12 | 0% → **66.7%** | 3.9 → **95.9** |
+
+The Spanish gap is only `buyer_country` on 4 rows flipping `ES`/`MX`; those
+messages do not state the country. Every other Spanish field is correct.
+
+| Device | Quant | Prompt tok/s | Generation tok/s | RAM |
+|---|---|---|---|---|
+| Colab T4 (training) | 4-bit LoRA | — | — | **1.47 GiB peak (GPU)** |
+| Laptop · Ryzen 7 8845HS, Windows CPU | Q4_K_M | **371.9** | **49.3** (smoke 42.8–56.4) | **970 MiB** fresh |
+| Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
+
+Laptop: llama.cpp b12823 CPU x64, `--ctx-size 2048`, `--n-gpu-layers 0`, thinking
+disabled; 4/4 schema-valid smoke orders. Phone is still pending Runbook F.
+For calibration, the organizer's own headline on the JSON-extractor recipe was
+**2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbers.
+
+## What we learned
+
+- **`null` is the hard part**, not JSON syntax. A base model will happily invent a
+  port or a payment to fill a field; training on "missing → null" examples is what
+  makes the output usable.
+- **Closed vocabulary beats free text** for a 0.8B model. Restricting varieties,
+  units, ports and payments by language made the data generator and the app's
+  coercion layer simpler and safer.
+- **Thinking mode is not free** on a small local model: it doubles the output and
+  breaks strict JSON. Disabling it in the template *and* at the server is the
+  reliable path.
+- **The app should be stricter than the model.** `app/lib/order.ts` re-validates
+  every field against the vocabulary and drops anything unknown, so a bad sample
+  becomes a blank field, never a wrong order.
+
+## Limitations
+
+- The dataset is template-composed and the eval split is held out by prompt, not by
+  domain. The metrics measure format learning and slot extraction on Sauda's own
+  phrasing style, **not open-world generalization** to arbitrary WhatsApp traffic.
+- 4 of 12 Spanish rows flip `buyer_country` between `ES` and `MX`; the order often
+  does not state the country, so the label is not recoverable from the text. Those
+  rows stay in the score and are the whole 93.3% vs 100% difference.
+- Numbers written as words and dates without an explicit day are often left
+  `null` rather than guessed. That is deliberate.
+- No RTL layout in v1; Urdu appears as message text only.
+- Training, evaluation and the laptop CPU run are measured. Phone inference speed
+  and RSS, the public Hugging Face link and the demo post are **PENDING** the human
+  run; this entry is not submitted until they exist.
+
+## Team
+
+- [`jdecore`](https://github.com/jdecore) — build, dataset, app, docs.
+
+Credits: Qwen3.5-0.8B by the Qwen team; Unsloth and TRL for training; llama.cpp for
+local inference; NSH for the app runtime; the `finetune-anywhere` organizers for
+the notebook, schema and showcase validator patterns.
