@@ -16,7 +16,8 @@ dataset:
     (CC-BY-4.0, from WikiSQL and Spider) get one injected bug from 23 MySQL
     error types plus a no-error class. Each broken query was run on a real
     MySQL 8 server and kept only if MySQL raised the expected error code.
-    Splits are by domain: 7,940 train, 447 validation, 736 test, plus 55
+    Test data is held out (Gretel by domain, Spider/WikiSQL by schema):
+    7,940 train, 447 validation, 736 test, plus 55
     hand-written real-world bugs on the MySQL Sakila database (test_real).
   size: 7940
   link: https://github.com/kinza7124/querysage/tree/main/dataset/querysage-mysql-debug

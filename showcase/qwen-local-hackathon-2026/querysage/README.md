@@ -2,6 +2,8 @@
 
 A fine-tuned Qwen3-0.6B that debugs MySQL 8 queries on a laptop CPU. Code, data, notebook and results: [kinza7124/querysage](https://github.com/kinza7124/querysage).
 
+**Try it in your browser:** [querysage-nu.vercel.app](https://querysage-nu.vercel.app). The Q8_0 model runs inside the page with llama.cpp compiled to WebAssembly, so nothing is sent to a server.
+
 ## What it does
 
 A developer pastes a broken query, and optionally the MySQL error. QuerySage returns JSON with the error type, the cause in plain English, the smallest corrected query and an explanation of the fix. In the companion app, Live mode first runs the query on your MySQL database to capture the exact error. It then tests the fix inside a transaction that is rolled back. Paste mode needs no database: you paste the `CREATE TABLE` statements instead.
@@ -18,7 +20,7 @@ A 0.6B model runs privately on a laptop, but the base model is weak at this task
 - **Method:** a script injects one bug from 23 MySQL error types into a working query, plus a no-error class.
 - **Verification:** every broken query was run on a real MySQL 8 server. It was kept only if MySQL raised the expected error code. The correct query had to run too. Of 44,540 source queries, 33,849 ran on MySQL 8.
 - **Labels:** cause and explanation come from per-type templates filled with the real table and column names.
-- **Splits:** by domain, so test domains never appear in training. 7,940 train, 447 validation and 736 test examples. There are also 55 hand-written real-world bugs on MySQL's Sakila sample database (`test_real`).
+- **Splits:** held out, so no test query appears in training. Gretel queries are split by domain (14 test domains never seen in training) and Spider/WikiSQL queries by schema. 7,940 train, 447 validation and 736 test examples. There are also 55 hand-written real-world bugs on MySQL's Sakila sample database (`test_real`).
 - **License:** CC-BY-SA-4.0. Card and files: [dataset/querysage-mysql-debug](https://github.com/kinza7124/querysage/tree/main/dataset/querysage-mysql-debug). The build pipeline is in `dataset/pipeline/`.
 
 ## Training
@@ -75,7 +77,7 @@ We count a fix as correct only if the fixed query runs on MySQL 8 and returns th
 
 | Held-out set | Qwen3-0.6B | QuerySage |
 | --- | ---: | ---: |
-| Fix accuracy, 735 test queries from unseen domains | 34.1% | 90.3% |
+| Fix accuracy, 735 test queries from unseen domains and schemas | 34.1% | 90.3% |
 | Fix accuracy, 55 hand-written Sakila bugs | 36.4% | 87.3% |
 | Error type correct, test | 13.6% | 91.6% |
 | Valid JSON, test | 97.4% | 100% |
