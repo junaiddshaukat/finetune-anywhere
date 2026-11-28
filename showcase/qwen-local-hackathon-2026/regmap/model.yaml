@@ -18,7 +18,7 @@ model_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF
 quantization: GGUF Q4_K_M (1.1 GB), file regmap-v2-qwen3-1.7b-q4_k_m.gguf
 runtime: ollama
 hardware_tested: Windows 11 laptop, Intel Core i5-1235U, 16 GB RAM, no discrete GPU (CPU only)
-demo_video: ''
+demo_video: https://www.linkedin.com/feed/update/urn:li:activity:7532488460012609536/
 repo_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF/tree/main/code
 before_after:
   prompt: '[ev-009, held-out] CONTROL LIBRARY:
