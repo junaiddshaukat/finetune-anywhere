@@ -1,0 +1,122 @@
+project_name: 'RegMap: regulatory circular to obligations and control gaps'
+slug: regmap
+event: qwen-local-hackathon-2026
+members:
+- name: Syed Khizar Rayaz
+  github: syedkhizarrayaz
+one_liner: Offline Qwen3-1.7B that extracts bank obligations from regulatory circulars and maps them to controls or GAPs
+base_model: Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+training_tool: transformers + peft (plain PyTorch loop)
+training_platform: Google Colab, NVIDIA L4
+method: LoRA
+dataset:
+  description: Original synthetic regulatory circulars (fictional regulators) with bank control libraries and gold JSON obligations,
+    quotes verified verbatim; 140 train / 10 valid / 30 held-out eval. MIT.
+  size: 180
+  link: https://huggingface.co/datasets/syedkhizarrayaz/regmap-obligations
+model_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF
+quantization: GGUF Q4_K_M (1.1 GB); Q8_0 also published
+runtime: Ollama 0.40.16 (CPU), Modelfile with Qwen3 non-thinking template, temperature 0, num_ctx 4096, think=false
+hardware_tested: Windows 11 laptop, Intel Core i5-1235U, 16 GB RAM, no discrete GPU (CPU only)
+demo_video: ''
+repo_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF/tree/main/code
+before_after:
+  prompt: '[ev-001, held-out] CONTROL LIBRARY:
+
+    C1: Operational Risk updates the branch risk register every two years using the bank''s internal incident history.
+
+    C2: The bank''s secondary data centre operates 310 kilometres from the primary site in a separately zoned seismic and
+    flood area.
+
+    C3: IT Infrastructure performs an annual failover of core banking and payment systems to the disaster recovery site.
+
+    C4: The Board Risk Committee approves, each year, a hazard classification of all branches, data centres and cash vaults
+    prepared from official seismic and flood zoning maps.
+
+    C5: Compliance submits disaster recovery test results to the Central Bank within 10 working days of each test.
+
+    C6: Branch closures caused by any emergency are reported to the Central Bank in the monthly operational incidents return.
+
+    C7: Facilities Management maintains standby generators with 72 hours of fuel at all regional hubs.
+
+
+    CIRCULAR:
+
+    Circular No. 22 of 2026 – Subject: Resilience of Banking Operations to Earthquake and Flood Hazards
+
+    To: All Banks, Microfinance Banks and Development Finance Institutions
+
+
+    1. Background. The flooding of the southern river basin in August 2026 and the seismic event in the northern districts
+    disrupted more than 400 branches and two data centres for periods ranging from one day to three weeks. A post-event review
+    by the Central Bank found that several institutions had continuity plans that did not distinguish between hazard types
+    or between locations. Losses from the two events, including damaged cash and records, exceeded PKR 3 billion across the
+    sector. The requirements below build on the business continuity framework issued in 2019 and apply to all premises owned
+    or leased by a bank.
+
+
+    2. Every bank shall classify each branch, data centre and cash vault by seismic and flood exposure using the hazard zoning
+    maps issued by the national disaster management authority. This classification shall be reviewed annually and approved
+    by the Board Risk Committee.
+
+
+    3. Where a primary data centre lies in a high-hazard zone, the bank must establish a secondary processing site at least
+    250 kilometres away and outside the same hazard zone by 30 June 2027.
+
+
+    4. Banks are encouraged to pre-position mobile service vans, generators and satellite communication kits in districts
+    that have flooded in two or more of the last five years. The Central Bank may consider such arrangements favourably during
+    supervisory assessments.
+
+
+    5. Banks shall conduct a full failover test of critical payment and core banking systems to the secondary site at least
+    twice in each calendar year, and shall submit the test results to the Central Bank within 15 working days of each test.
+
+
+    6. Where a natural disaster forces the closure of more than 10 branches for longer than 24 hours, the bank shall notify
+    the Central Bank within 12 hours of the closure decision, stating the affected districts and alternate service arrangements.
+
+
+    7. Queries regarding this circular may be addressed to the Business Continuity Supervision Unit. Banks that consider any
+    requirement impractical for a particular remote branch may approach the Central Bank with a reasoned proposal.'
+  base_output: "{\n  \"obligations\": [\n    {\n      \"ref\": \"1.\",\n      \"quote\": \"Every bank shall classify each\
+    \ branch, data centre and cash vault by seismic and flood exposure using the hazard zoning maps issued by the national\
+    \ disaster management authority.\",\n      \"obligation\": \"Bank must classify\",\n      \"type\": \"must\",\n      \"\
+    deadline\": \"Annual\",\n      \"category\": \"Data Protection\",\n      \"control\": \"C4\"\n    },\n    {\n      \"\
+    ref\": \"1.\",\n      \"quote\": \"This classification shall be reviewed annually and approved by the Board Risk Committee.\"\
+    ,\n      \"obligation\": \"Board Risk Committee must approve\",\n      \"type\": \"must\",\n      \"deadline\": \"Annual\"\
+    ,\n      \"category\": \"Data Protection\",\n      \"control\": \"C4\"\n    },\n    {\n      \"ref\": \"3.\",\n      \"\
+    quote\": \"Where a primary data centre lies in a high-hazard zone, the bank must establish a secondary processing site\
+    \ at least 250 kilometres away and outside the same hazard zone by 30 June 2027.\",\n      \"obligation\": \"Bank must\
+    \ establish\",\n      \"type\": \"must\",\n      \"deadline\": \"30 June 2027\",\n      \"category\": \"Data Protection\"\
+    ,\n      \"control\": \"C3\"\n    },\n    {\n      \"ref\": \"5.\",\n      \"quote\": \"Banks shall conduct a full failover\
+    \ test of critical payment and core banking systems to the secondary site at least twice in each calendar year, and shall\
+    \ submit the test results to the Central Bank within 15 working days of each test.\",\n      \"obligation\": \"Bank must\
+    \ conduct\",\n      \"type\": \"must\",\n      \"deadline\": \"At least twice per year\",\n      \"category\": \"Data\
+    \ Protection\",\n      \"control\": \"C3\"\n    },\n    {\n      \"ref\": \"6.\",\n      \"quote\": \"Where a natural\
+    \ disaster forces the closure of more than 10 branches for longer than 24 hours, the bank shall notify the Central Bank\
+    \ within 12 hours of the closure decision, stating the affected districts and alternate service arrangements.\",\n   \
+    \   \"obligation\": \"Bank must notify\",\n      \"type\": \"must\",\n      \"deadline\": \"Within 12 hours\",\n     \
+    \ \"category\": \"Data Protection\",\n      \"control\": \"GAP\"\n    }\n  ]\n}"
+  finetuned_output: '{"obligations": [{"ref": "2", "quote": "Every bank shall classify each branch, data centre and cash vault
+    by seismic and flood exposure using the hazard zoning maps issued by the national disaster management authority.", "obligation":
+    "Banks must classify each branch, data centre and cash vault by seismic and flood exposure using the hazard zoning maps
+    issued by the national disaster management authority.", "type": "must", "deadline": null, "category": "Business Continuity",
+    "control": "C4"}, {"ref": "2", "quote": "This classification shall be reviewed annually and approved by the Board Risk
+    Committee.", "obligation": "Banks must have the branch, data centre and cash vault hazard classification reviewed annually
+    and approved by the Board Risk Committee.", "type": "must", "deadline": "annually", "category": "Business Continuity",
+    "control": "C4"}, {"ref": "3", "quote": "Where a primary data centre lies in a high-hazard zone, the bank must establish
+    a secondary processing site at least 250 kilometres away and outside the same hazard zone by 30 June 2027.", "obligation":
+    "Banks with a primary data centre in a high-hazard zone must establish a secondary processing site at least 250 km away
+    and outside the same hazard zone by 30 June 2027.", "type": "must", "deadline": "by 30 June 2027", "category": "Business
+    Continuity", "control": "C4"}, {"ref": "5", "quote": "Banks shall conduct a full failover test of critical payment and
+    core banking systems to the secondary site at least twice in each calendar year, and shall submit the test results to
+    the Central Bank within 15 working days of each test.", "obligation": "Banks must conduct a full failover test of critical
+    payment and core banking systems to the secondary site at least twice a year and submit the results to the Central Bank
+    within 15 working days of each test.", "type": "must", "deadline": "at least twice in each calendar year", "category":
+    "Business Continuity", "control": "C3"}, {"ref": "6", "quote": "Where a natural disaster forces the closure of more than
+    10 branches for longer than 24 hours, the bank shall notify the Central Bank within 12 hours of the closure decision,
+    stating the affected districts and alternate service arrangements.", "obligation": "Banks must notify the Central Bank
+    within 12 hours of a natural disaster forcing the closure of more than 10 branches for longer than 24 hours, stating the
+    affected districts and alternate service arrangements.", "type": "notify", "deadline": "within 12 hours of the closure
+    decision", "category": "Business Continuity", "control": "C6"}]}'
