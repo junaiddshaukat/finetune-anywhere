@@ -1,0 +1,80 @@
+project_name: "Pakistan Air Quality Advisor"
+slug: "pakistan-air-quality-advisor"
+event: "qwen-local-hackathon-2026"
+
+members:
+  - name: "Javeria Javaid"
+    github: "Javeria-Javaid"
+
+one_liner: "A locally deployable, fine-tuned Qwen3-1.7B model that converts Pakistani air-quality readings into structured JSON with Roman Urdu and English health advice."
+
+base_model: "unsloth/Qwen3-1.7B"
+training_tool: "Unsloth + TRL"
+training_platform: "Google Colab"
+method: "LoRA"
+
+dataset:
+  description: "Hourly air-quality and weather observations for 10 Pakistani cities from 6 November 2025 to 4 February 2026. Contains 392 training examples and 66 held-out test examples. PM2.5 categories use US EPA 2024 AQI breakpoints, with template-written Roman Urdu and English health advice."
+  size: 458
+  link: "https://www.kaggle.com/datasets/javeriajavaid0/pak-air-quality"
+
+model_link: "https://huggingface.co/Javeria00987/pakistan-air-quality-advisor-qwen3-1.7b-gguf"
+quantization: "Q4_K_M"
+runtime: "Ollama and llama.cpp using GGUF; Transformers and PEFT for LoRA adapter inference"
+hardware_tested: "Google Colab NVIDIA Tesla T4 (15 GB VRAM); local Windows laptop using Ollama"
+
+demo_video: ""
+repo_link: "https://github.com/Javeria-Javaid/finetune-anywhere"
+
+before_after:
+  prompt: |
+    City: Multan
+    Time: 2026-01-29 17:00
+    PM2.5: 172.8 ug/m3
+    PM10: 174.2 ug/m3
+    NO2: 67.4 ug/m3
+    O3: 10.0 ug/m3
+    SO2: 19.9 ug/m3
+    CO: 1982.0 ug/m3
+    Temperature: 20.1
+    Humidity: 44.0
+    Wind: 4.6
+    Classify the air quality and provide Roman Urdu and English health advice.
+
+  # Visible prefix. The next field, advice_ur, contains Urdu-script text and readings.
+  base_output: |-
+    ```json
+    {
+      "category": "high",
+      "outdoor_activity": "high",
+
+  # Visible prefix. The Roman Urdu sentence continues beyond the screenshot.
+  finetuned_output: |-
+    {"category": "very_unhealthy", "outdoor_activity": "avoid", "advice_ur": "Hawa bohat kharab hai, bahar na niklein, khaas kar
+
+
+
+
+evaluation:
+  test_examples: 66
+  valid_json:
+    baseline: 23
+    finetuned: 100
+  category_accuracy:
+    baseline: 0
+    finetuned: 89
+  category_within_one_level:
+    baseline: 0
+    finetuned: 100
+  outdoor_activity_accuracy:
+    baseline: 0
+    finetuned: 94
+  under_warning:
+    baseline: null
+    finetuned: 5
+  roman_urdu_quality:
+    baseline: 0
+    finetuned: 100
+  english_quality:
+    baseline: 20
+    finetuned: 100
