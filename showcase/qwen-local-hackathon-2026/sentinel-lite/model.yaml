@@ -1,0 +1,42 @@
+project_name: Sentinel Lite
+slug: sentinel-lite
+event: qwen-local-hackathon-2026
+members:
+- name: Mansoor Ahmad Jan
+  github: MansoorAhmadJan
+one_liner: Offline defensive incident triage from plain-language reports into human-reviewed structured JSON.
+base_model: Qwen/Qwen3-1.7B
+training_tool: unsloth
+training_platform: colab
+method: qlora
+dataset:
+  description: Custom synthetic defensive incident-triage dataset v1.0; 240 training, 40 validation and 60 evaluation examples, across 180 scenario families.
+  size: 340
+  link: ''
+model_link: https://huggingface.co/MansoorAhmadJan/Sentinel-Lite-Qwen3-1.7B-GGUF
+quantization: Q4_K_M
+runtime: Ollama
+hardware_tested: Windows 11 laptop, NVIDIA Quadro RTX 3000 (6 GB VRAM)
+demo_video: https://www.linkedin.com/feed/update/urn:li:activity:7532471678979858432/
+repo_link: ''
+before_after:
+  prompt: An employee received an email impersonating the HR department and requesting their password. The employee did not respond or click any links.
+  base_output: |-
+    The scenario describes a typical phishing attempt where an employee received an email impersonating the HR department to request their password. Here's a breakdown of the situation and its implications:
+    ### Key Points:
+    1. **Phishing Attempt**: The email was crafted to trick the employee into revealing sensitive information (password) or taking harmful actions (e.g., clicking links, providing credentials). The impersonation of HR is a common tactic to exploit employee trust.
+    2. **Employee's Response**: The employee chose not to respond or click any links. This is a **positive outcome** in terms of security, as:
+       - **Avoiding Malicious Links**: Clicking on links can lead to phishing sites, malware, or data leaks. Not clicking prevents exposure.
+       - **Avoiding Credential Exposure**: Not responding (e.g., typing the password) avoids the risk of the password being captured by attackers.
+    3. **Potential Implications**:
+       - **Training Effectiveness**: The employee's response might indicate whether they are trained to recognize phishing attempts. If they didn't act, it could suggest they are aware or have proper training.
+       - **Company's Intent**: The email might have been a **test** to assess the employee's awareness. If the employee didn't act, it could be a sign of good security practices or a lack of training.
+       - **Risk Mitigation**: The employee's decision to avoid action reduces the likelihood of a successful phishing attack.
+    ### Best Practices to Prevent Such Scenarios:
+    - **Employee Training**: Regular training on recognizing phishing attempts (e.g., suspicious links, urgent requests, spoofed emails) is critical.
+    - **Verification Protocols**: Employees should verify requests through multiple channels (e.g., contacting HR directly, using multi-factor authentication) to confirm authenticity.
+    - **Reporting Mechanisms**: Encouraging employees to report suspicious emails to IT or security teams helps mitigate risks.
+    ### Conclusion:
+    The employee's decision to not respond or click links is a **positive security measure**, but the email itself was a phishing attempt. The scenario highlights the importance of vigilance and proper training in preventing data breaches. Companies should continue educating employees and implementing robust security protocols to protect against such threats.
+  finetuned_output: |-
+    {"category": "phishing", "severity": "low", "affected_assets": ["employee email"], "incident_summary": "HR impersonation with unsuccessful password request.", "observed_impact": "No response or link interaction reported.", "missing_information": ["employee contact", "requested items"], "recommended_actions": ["Document the near miss", "Notify security if concern persists"], "escalation_required": false}
