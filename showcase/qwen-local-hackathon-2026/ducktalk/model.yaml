@@ -1,0 +1,29 @@
+# Copy model.yaml and README.md from this folder to: showcase/qwen-local-hackathon-2026/ducktalk/ in junaiddshaukat/finetune-anywhere
+project_name: DuckTalk
+slug: ducktalk
+event: qwen-local-hackathon-2026
+members:
+- name: Aun Raza
+  github: aunraza19
+- name: Anas Muqeem
+  github: techieworld2
+one_liner: Offline English / Roman-Urdu text-to-SQL - ask your CSV sales data questions in Urdu or English and get DuckDB SQL that runs on your own laptop.
+base_model: Qwen/Qwen3-4B
+training_tool: unsloth
+training_platform: kaggle
+method: lora
+dataset:
+  description: 1,278 synthetic Pakistani retail/distribution questions (FMCG, pharma, electronics schemas; English + Roman Urdu; gold SQL executed in DuckDB) + 1,200 DuckDB-validated pairs from b-mc2/sql-create-context (Spider/WikiSQL). Evaluated on a held-out textile-wholesale database and unseen question types.
+  size: 2478
+  link: https://huggingface.co/datasets/b-mc2/sql-create-context
+model_link: https://huggingface.co/techietech22/ducktalk-qwen3-4b-GGUF
+quantization: Q6_K (GGUF, 3.3 GB; Q8_0 and Q4_K_M also published)
+runtime: llama.cpp llama-server + Gradio + in-memory DuckDB (CPU only, works offline)
+hardware_tested: 'Kaggle 1x T4 16GB (training); laptop Intel Core i7-10810U, 32 GB RAM, CPU only, Windows 11 (Q6_K: 6.6 tok/s generation, 36.6 tok/s prompt, llama.cpp b12835)'
+# public LinkedIn/X post tagging @junaiddshaukat + Qwen Pakistan with #QwenLocalHackathon (fill in after posting)
+demo_video: https://lnkd.in/p/dw_E_xK2
+repo_link: https://github.com/aunraza19/ducktalk
+before_after:
+  prompt: 'Question (Roman Urdu, hand-written, never in training) on the 5-table textile-wholesale schema: "Chiffon Embroidered ki total kitne meter booking hui hai?"'
+  base_output: "SELECT SUM(meters) FROM bookings WHERE fabric_id IN (SELECT fabric_id FROM fabrics WHERE fabric_name LIKE '%Chiffon%' AND fabric_type = 'Embroidered')  -- wrong rows: invents fabric_type = 'Embroidered', which does not exist"
+  finetuned_output: "SELECT SUM(s.meters) AS total FROM bookings s JOIN fabrics p ON s.fabric_id = p.fabric_id WHERE p.fabric_name = 'Chiffon Embroidered'  -- correct rows (matches the hand-checked gold SQL)"
