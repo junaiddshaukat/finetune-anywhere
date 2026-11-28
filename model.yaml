@@ -1,0 +1,44 @@
+project_name: Qwen Accountant Mini
+slug: qwen-accountant-mini
+event: qwen-local-hackathon-2026
+members:
+  - name: Abdullah
+    github: Abdulla6h77
+one_liner: Turns a short transaction into a double-entry journal in JSON or asks for missing details.
+base_model: Qwen/Qwen3-0.6B
+training_tool: other
+training_platform: kaggle
+method: lora
+dataset:
+  description: "CC0-1.0 synthetic transactions with deterministic labels. 720 train, 160 validation, 160 test."
+  size: 1040
+  link: ""
+model_link: "PASTE_YOUR_PUBLIC_HUGGING_FACE_MODEL_URL"
+quantization: Q4_K_M GGUF
+runtime: ollama
+hardware_tested: "Tesla T4 on Kaggle for training and evaluation. Windows PC with GTX 1060 6GB for local inference."
+demo_video: "PASTE_YOUR_PUBLIC_LINKEDIN_POST_URL"
+repo_link: ""
+before_after:
+  prompt: "Our office stationery cost EUR 6,084.91 and was settled in cash immediately."
+  base_output: |-
+    ```json
+    {
+      "status": "complete",
+      "currency": "USD",
+      "entries": [
+        {
+          "account": "Cash",
+          "debit": 6084.91,
+          "credit": 0
+        },
+        {
+          "account": "Accounts Receivable",
+          "debit": 0,
+          "credit": 0
+        }
+      ]
+    }
+    ```
+  finetuned_output: |-
+    {"status":"complete","currency":"EUR","entries":[{"account":"Office Supplies Expense","debit":6084.91,"credit":0},{"account":"Cash","debit":0,"credit":6084.91}]}
