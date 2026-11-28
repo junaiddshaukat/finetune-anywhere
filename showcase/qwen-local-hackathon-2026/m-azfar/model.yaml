@@ -1,0 +1,50 @@
+project_name: 'Qwen3-1.7B Function Calling LoRA'
+slug: 'qwen3-1.7b-function-calling-lora'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Muhammad Azfar'
+  github: 'M-Azfar9'
+one_liner: 'Zero-hallucination function calling adapter for Qwen3-1.7B running 100% locally on CPU laptops with 1.11 GB RAM footprint.'
+base_model: 'Qwen/Qwen3-1.7B'
+training_tool: 'TRL (SFTTrainer) & PEFT'
+training_platform: 'Kaggle GPU (Tesla T4)'
+method: 'LoRA (r=16, alpha=32, target_modules: q,k,v,o,gate,up,down)'
+dataset:
+  description: 'Glaive Function Calling v2 (balanced domain mixing: tool selection, schema argument mapping, and conversational negative refusals)'
+  link: 'https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2'
+model_link: 'https://huggingface.co/M-Azfar/qwen3-1.7b-function-calling-lora'
+quantization: 'Q4_K_M (Base GGUF 1.11 GB) + f16 (Adapter GGUF 34.8 MB)'
+runtime: 'llama.cpp (llama-server & llama-cli) + Streamlit Arena UI'
+hardware_tested: 'Intel Core i7 CPU Laptop (Zero GPU / 100% Local CPU Inference, <2 GB RAM)'
+repo_link: 'https://github.com/M-Azfar9/finetune-anywhere-mazfar9-tool-calling'
+before_after:
+  prompt: |
+    <|im_start|>system
+    You are a helpful assistant with access to the following functions. Use them if required -
+    [
+      {
+        "name": "calculate_discount",
+        "description": "Calculate the discounted price of a product",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "original_price": {"type": "number", "description": "Original price"},
+            "discount_percentage": {"type": "number", "description": "Discount percentage"}
+          },
+          "required": ["original_price", "discount_percentage"]
+        }
+      }
+    ]<|im_end|>
+    <|im_start|>user
+    A jacket costs $120 and has a 25% discount. Can you compute the final discounted price?<|im_end|>
+    <|im_start|>assistant
+    <think>
+
+    </think>
+  base_output: |
+    To calculate the final discounted price of the jacket:
+    1. Calculate the discount amount: 25% of $120 = 0.25 * 120 = $30.
+    2. Subtract the discount from original price: $120 - $30 = $90.
+    The final discounted price of the jacket is $90.
+  finetuned_output: |
+    {"name": "calculate_discount", "arguments": {"original_price": 120, "discount_percentage": 25}}
