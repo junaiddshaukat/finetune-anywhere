@@ -26,7 +26,7 @@ hardware_tested: >-
   (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM). v2 Q4_K_M used 2.14 GB RAM, 26.6 s per order (median)
   at 4.9 tokens/s, 64.3% booking-ready on the 28 hand-written orders (base 0%). Training on a free
   Tesla T4: Colab for v1, Kaggle for v2.
-demo_video: 'https://github.com/mufeezhanif/daakiya#run-it'
+demo_video: 'https://x.com/mufeezhanif/status/2126708790586433822'
 repo_link: https://github.com/mufeezhanif/daakiya
 before_after:
   prompt: "Meezan mein 5,400 transfer kar diye. Parcel: 2 desi ghee 1kg. Deliver to: House 9, Street 15, Gulgasht Colony, Multan. Receiver: Tariq Mahmood, 03017766554"

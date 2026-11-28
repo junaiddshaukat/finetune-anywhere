@@ -2,7 +2,7 @@
 
 Fine-tuned Qwen3-1.7B (QLoRA) that turns messy Pakistani order messages (English, Roman Urdu or mixed) into courier-ready booking JSON. Quantized to GGUF Q4_K_M (about 1.1 GB) and run on CPU only.
 
-[Live CPU-only demo (free Colab, 2 vCPU, no GPU)](https://colab.research.google.com/github/mufeezhanif/daakiya/blob/main/demo/daakiya_cpu_demo.ipynb) · [GGUF (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-GGUF) · [LoRA adapter and full evidence (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-lora) · [Code, data and notebook](https://github.com/mufeezhanif/daakiya)
+[Demo video (68 s)](https://x.com/mufeezhanif/status/2126708790586433822) · [Live CPU-only demo (free Colab, 2 vCPU, no GPU)](https://colab.research.google.com/github/mufeezhanif/daakiya/blob/main/demo/daakiya_cpu_demo.ipynb) · [GGUF (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-GGUF) · [LoRA adapter and full evidence (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-lora) · [Code, data and notebook](https://github.com/mufeezhanif/daakiya)
 
 ## What it does
 
