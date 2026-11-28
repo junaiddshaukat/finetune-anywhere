@@ -41,7 +41,7 @@ Fine-tuning a 1.7B model makes a cheap, private tool that runs on a shop's exist
   - corrections, recipients who aren't the sender, prepaid, advance and delivery-charge cases
   - missing and invalid fields
 - **Splits:** 720 train (v1), 60 validation, 100 in-distribution test.
-- **v2 training set:** the same 720 plus 780 new orders ([`generate_v2.py`](https://github.com/mufeezhanif/daakiya/blob/main/data/generate_v2.py)): 560 from 85 more Pakistani cities and towns, multi-word names included, and 220 from the v1 cities with more delivery-charge and advance arithmetic. The test cities, their areas and the test-only phrasings stay excluded, and every validation and test file is byte-identical to v1.
+- **v2 training set:** the same 720 plus 780 new orders ([`generate_v2.py`](https://github.com/mufeezhanif/daakiya/blob/main/data/generate_v2.py)): 560 from 87 more Pakistani cities and towns, multi-word names included, and 220 from the v1 cities with more delivery-charge and advance arithmetic. The test cities, their areas and the test-only phrasings stay excluded, and every validation and test file is byte-identical to v1.
 - **Out-of-distribution test:** 80 orders from 7 cities never seen in training, with unseen phrasings and an unseen run-on style.
 - **Hand-written test:** 28 messages written and labelled one by one. They include cases the generator never makes: a rural Chak address, a landline, an Urdu-script greeting, an all-caps message and a mother receiving her son's order.
 - **Integrity:** no prompt appears in more than one split, and the notebook asserts this.
@@ -85,24 +85,28 @@ All comparisons use identical prompts, the system prompt above and greedy decodi
 | Unseen cities and phrasing (80) | 0.0% → 35.0% → **51.2%** | 42.0% → 84.5% → **88.8%** | 100.0% |
 | Hand-written messages (28) | 0.0% → 57.1% → **71.4%** | 62.9% → 91.8% → **94.3%** | 100.0% |
 
-**v2 is the released model.** v1's errors on unseen cities came mostly from the city: it had seen only nine cities in training. v2 adds orders from 85 more cities and towns. The seven test cities stay excluded, and the test files are byte-identical. The rule for shipping v2 was [committed before its results](https://github.com/mufeezhanif/daakiya#v2-more-cities-decision-rule-fixed-before-the-run-finished): at least +5 points on unseen cities, and no more than one order lost on the other sets. v2 gained 16.2 points on unseen cities and also improved the other two sets. Two hand-written messages name a town v2 trained on (Larkana; Sahiwal as a district). Without them, hand-written goes from 57.7% to 73.1%.
+**v2 is the released model.** v1's errors on unseen cities came mostly from the city: it had seen only nine cities in training. v2 adds orders from 87 more cities and towns. The seven test cities stay excluded, and the test files are byte-identical. The rule for shipping v2 was [committed before its results](https://github.com/mufeezhanif/daakiya#v2-more-cities-decision-rule-fixed-before-the-run-finished): at least +5 points on unseen cities, and no more than one order lost on the other sets. v2 gained 16.2 points on unseen cities and also improved the other two sets. Two hand-written messages name a town v2 trained on (Larkana; Sahiwal as a district). Without them, hand-written goes from 57.7% to 73.1%.
 
 Per-field accuracy for every split is in the [GitHub README](https://github.com/mufeezhanif/daakiya#results). Every base and fine-tuned answer is in the evidence folders for [v2](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-lora/tree/main/evidence) and [v1](https://huggingface.co/someone786/daakiya-qwen3-1.7b-lora/tree/main/evidence).
 
-CPU-only benchmark of the exported GGUF files: llama.cpp server with `-ngl 0` on a free Google Colab CPU runtime (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM), llama.cpp b12818, 28 hand-written orders.
+CPU-only benchmark of the v2 GGUF files: llama.cpp server with `-ngl 0` on a free Google Colab CPU runtime (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM), llama.cpp b12818, 28 hand-written orders, greedy decoding.
 
 | GGUF | File | RAM used | Seconds per order (median) | Generation speed | Booking-ready | Mean field accuracy |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fine-tuned Q4_K_M | 1.11 GB | 2.14 GB | 26.4 s | 4.9 tok/s | 46.4% | 87.5% |
+| Daakiya v2 Q4_K_M | 1.11 GB | 2.14 GB | 26.6 s | 4.9 tok/s | 64.3% | 91.4% |
+| Daakiya v2 Q8_0 | 1.83 GB | 2.19 GB | 35.4 s | 3.6 tok/s | 64.3% | 91.4% |
+| Base Qwen3-1.7B Q4_K_M | 1.11 GB | 2.14 GB | 31.4 s | 4.9 tok/s | 0.0% | 63.9% |
+
+v1's Q4_K_M scored 46.4% booking-ready on the same CPU benchmark. [cpu_benchmark.json](https://github.com/mufeezhanif/daakiya/blob/main/results/v2/cpu_benchmark.json) has every number.
 
 Measured with [demo/daakiya_cpu_demo.ipynb](https://github.com/mufeezhanif/daakiya/blob/main/demo/daakiya_cpu_demo.ipynb), which anyone can rerun on a free Colab CPU runtime.
 
-Held-out example (hand-written test):
+Held-out example (hand-written test; outputs from the evaluation, and the Q4_K_M GGUF gives the same booking on CPU):
 
-> bhai DHA phase 2 mein bhejna hai, house 40 lane 3, number 03458876543, naam Hamza. 2 perfume 100ml, total 5000
+> Meezan mein 5,400 transfer kar diye. Parcel: 2 desi ghee 1kg. Deliver to: House 9, Street 15, Gulgasht Colony, Multan. Receiver: Tariq Mahmood, 03017766554
 
-- **Base:** `{"customer_name": "Hamza", "phone": "03458876543", "city": "Islamabad", "area": "DHA Phase 2", "address": "House 40, Lane 3", "landmark": null, "items": [{"name": "perfume", "qty": 2}], "cod_amount": 5000, "payment": "cod", "missing": ["city", "address"]}`. It guessed Islamabad for an area that exists in three cities, asked for an address it already had, and dropped "100ml".
-- **Fine-tuned:** `{"customer_name": "Hamza", "phone": "03458876543", "city": null, "area": "DHA Phase 2", "address": "House 40, Lane 3", "landmark": null, "items": [{"name": "perfume 100ml", "qty": 2}], "cod_amount": 5000, "payment": "cod", "missing": ["city"]}`. It left the city empty and asked only for the city.
+- **Base:** `{"customer_name": "Tariq Mahmood", "phone": "03017766554", "city": "Multan", "area": "Gulgasht Colony", "address": "House 9, Street 15", "landmark": null, "items": [{"name": "desi ghee", "qty": 1}], "cod_amount": null, "payment": "prepaid", "missing": ["cod_amount", "landmark"]}`. It booked one instead of two, dropped "1kg", and asked for a COD amount on an order that was already paid by bank transfer.
+- **Fine-tuned:** `{"customer_name": "Tariq Mahmood", "phone": "03017766554", "city": "Multan", "area": "Gulgasht Colony", "address": "House 9, Street 15", "landmark": null, "items": [{"name": "desi ghee 1kg", "qty": 2}], "cod_amount": 0, "payment": "prepaid", "missing": []}`. Prepaid with COD 0, so the rider collects nothing, and nothing left to ask.
 
 **How we judged:** [`eval/score.py`](https://github.com/mufeezhanif/daakiya/blob/main/eval/score.py).
 - An answer counts only if it is valid JSON.
@@ -126,8 +130,8 @@ Cities never seen in training are still the biggest gap: city accuracy there is 
 
 - **Base failures:** the base model fails on conventions, not language. It reads Roman Urdu fine. But it invents placeholder phones, copies the example from the prompt, and never says "I don't know which city". A small adapter fixed those habits.
 - **Hand-written set:** it was the most informative test. Generated test sets are too clean, and the hand-written mistakes pointed at real gaps.
-- **Error analysis beats more epochs:** v1's unseen-city failures were mostly the city, because training had only nine. Adding 85 other cities (with the test cities still excluded) moved unseen-city booking-ready from 35% to 51%.
-- **Quantization:** Q4_K_M on CPU kept most of the gain. Mean field accuracy was 87.5%, against 91.8% for the adapter on the 4-bit training base. Booking-ready fell from 57.1% to 46.4%, which is three of 28 orders. Every courier field must be exact, so small token-level drift shows up there first.
+- **Error analysis beats more epochs:** v1's unseen-city failures were mostly the city, because training had only nine. Adding 87 other cities (with the test cities still excluded) moved unseen-city booking-ready from 35% to 51%.
+- **Quantization:** Q4_K_M on CPU kept most of the gain. Mean field accuracy was 91.4%, against 94.3% for the adapter on the 4-bit training base. Booking-ready went from 71.4% to 64.3%, a net two of 28 orders. One of its misses is the DHA Phase 2 order, where Q4_K_M guesses Islamabad instead of asking. Q8_0 scored the same 64.3% and was 33% slower, so Q4_K_M stays the recommended file.
 - **Uncertain:** how well it does on real seller chats. We have not tested real customer data, by design.
 
 ## Team

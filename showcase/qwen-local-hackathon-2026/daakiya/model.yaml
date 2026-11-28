@@ -12,7 +12,7 @@ training_platform: colab
 method: qlora
 dataset:
   description: >-
-    1,500 synthetic WhatsApp/Instagram COD order messages (English, Roman Urdu, mixed) from 94 Pakistani cities,
+    1,500 synthetic WhatsApp/Instagram COD order messages (English, Roman Urdu, mixed) from 96 Pakistani cities,
     with exact JSON labels computed from the generator's own specification; 60 validation. No real customer data.
     Held-out tests: 100 in-distribution, 80 out-of-distribution (7 cities never in training, unseen phrasing and
     style) and 28 hand-written messages labelled one by one. No prompt appears in two splits.
@@ -23,13 +23,14 @@ quantization: GGUF Q4_K_M (recommended, about 1.1 GB), Q5_K_M and Q8_0, exported
 runtime: llama.cpp
 hardware_tested: >-
   CPU only, no GPU: llama.cpp b12818 server with -ngl 0 on a free Google Colab CPU runtime
-  (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM). Q4_K_M used 2.1 GB RAM, about 26 s per order
-  at 4.9 tokens/s. Training on a free Colab Tesla T4.
+  (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM). v2 Q4_K_M used 2.14 GB RAM, 26.6 s per order (median)
+  at 4.9 tokens/s, 64.3% booking-ready on the 28 hand-written orders (base 0%). Training on a free
+  Tesla T4: Colab for v1, Kaggle for v2.
 demo_video: 'https://github.com/mufeezhanif/daakiya#run-it'
 repo_link: https://github.com/mufeezhanif/daakiya
 before_after:
-  prompt: "bhai DHA phase 2 mein bhejna hai, house 40 lane 3, number 03458876543, naam Hamza. 2 perfume 100ml, total 5000"
+  prompt: "Meezan mein 5,400 transfer kar diye. Parcel: 2 desi ghee 1kg. Deliver to: House 9, Street 15, Gulgasht Colony, Multan. Receiver: Tariq Mahmood, 03017766554"
   base_output: >-
-    {"customer_name": "Hamza", "phone": "03458876543", "city": "Islamabad", "area": "DHA Phase 2", "address": "House 40, Lane 3", "landmark": null, "items": [{"name": "perfume", "qty": 2}], "cod_amount": 5000, "payment": "cod", "missing": ["city", "address"]}
+    {"customer_name": "Tariq Mahmood", "phone": "03017766554", "city": "Multan", "area": "Gulgasht Colony", "address": "House 9, Street 15", "landmark": null, "items": [{"name": "desi ghee", "qty": 1}], "cod_amount": null, "payment": "prepaid", "missing": ["cod_amount", "landmark"]}
   finetuned_output: >-
-    {"customer_name": "Hamza", "phone": "03458876543", "city": null, "area": "DHA Phase 2", "address": "House 40, Lane 3", "landmark": null, "items": [{"name": "perfume 100ml", "qty": 2}], "cod_amount": 5000, "payment": "cod", "missing": ["city"]}
+    {"customer_name": "Tariq Mahmood", "phone": "03017766554", "city": "Multan", "area": "Gulgasht Colony", "address": "House 9, Street 15", "landmark": null, "items": [{"name": "desi ghee 1kg", "qty": 2}], "cod_amount": 0, "payment": "prepaid", "missing": []}
