@@ -1,18 +1,7 @@
----
-language:
-- ur
-- en
-tags:
-- qwen3-asr
-- roman-urdu
-- speech-recognition
-- healthcare
-- pakistan
-- lora
-base_model: Qwen/Qwen3-ASR-1.7B
----
-
 # Qwen3-ASR-1.7B — Roman Urdu Clinical Triage (Pakistan LHW Edition)
+
+- **Demo Video:** https://lnkd.in/p/dsxervim)
+- **Hugging Face Model:** [ahsanSiddiqui/qwen3-asr-1.7b-roman-urdu-lhw](https://huggingface.co/ahsanSiddiqui/qwen3-asr-1.7b-roman-urdu-lhw)
 
 Fine-tuned **Qwen/Qwen3-ASR-1.7B** (LoRA merged FP16) adapted for **Pakistani Roman Urdu** voice transcription in rural Maternal, Newborn, and Child Health (MNCH) field visits by Lady Health Workers (LHWs).
 
