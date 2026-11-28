@@ -1,0 +1,66 @@
+# Submission form, not a published entry. Complete it in your own entry folder.
+#
+# You only need to do one of: fine-tune, quantize, or run a Qwen model locally.
+# Did not fine-tune? Set training_tool, training_platform and method to none,
+# and leave model_link, quantization and before_after empty if they do not apply.
+# Fine-tuned? model_link and a real before_after are required.
+project_name: 'CV Credibility Analyzer'
+slug: 'cv-credibility-qwen35-4b'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Wasim Safdar'
+  github: 'https://github.com/wasimsafdar'
+one_liner: 'Fine-tuned Qwen 3.5 4B locally on Apple Silicon to assess resume credibility, claim consistency, and red flags.'
+base_model: 'unsloth/Qwen3.5-4B'
+training_tool: 'Unsloth Studio'
+training_platform: 'local'
+method: 'qlora'
+dataset:
+  description: 'I selected below mentioned dataset. I selected it because it contained both original and synthetic resumes. First, I cleaned the dataset for unknown and duplicate entries. After that I copied this dataset and use UnSloth Recipe to refine this data with my own prompt'. UnSloth generated a JSONL file for this dataset. Then I converted this dataset in ChatML format for training. I used only 250 rows. 
+  size: 250
+  link: 'https://huggingface.co/datasets/datasetmaster/resumes'
+model_link: 'https://huggingface.co/wasimsafdar/cv-credibility-qwen3.5-4B-qlora-MLX'
+quantization: 'MLX LoRA adapter (4-bit QLoRA training; not GGUF-quantized)'
+runtime: 'Unsloth Studio / MLX'
+hardware_tested: 'Apple M1, 16 GB unified memory'
+# Hackathon entries: link your public LinkedIn or X demo post that tags
+# M Junaid and Qwen Pakistan and uses #QwenLocalHackathon.
+demo_video: 'https://lnkd.in/p/dEzNqvD3'
+repo_link: 'https://github.com/wasimsafdar/finetune-anywhere/tree/main/showcase/qwen-local-hackathon-2026'
+before_after:
+  prompt: 'Evaluate the credibility of the resume below. Check for timeline consistency, inflated or mismatched titles vs. responsibilities, unexplained employment gaps, buzzword padding without concrete evidence, and alignment between skills and experience.
+
+Respond with:
+1. Credibility Verdict (High, Medium, or Low) and a 0–100 score
+2. Specific Red Flags or Inconsistencies (with exact quotes/dates from the resume)
+3. Verified Strengths / Consistent Claims
+4. Follow-Up Questions for an Interviewer to Verify'
+  base_output: 'Based on a comprehensive review of Wasim Safdar's resume text and cross-verification with LinkedIn profiles, Danish business registries (ownr.dk), company websites, and GitHub activity, here is the credibility evaluation:
+
+1. Credibility Verdict: High
+Score: 85/100
+
+Note: While there are minor inconsistencies in date formatting and some "future" dates likely representing resume templates or aspirational goals, the core narrative, company verifications, and project claims are substantiated by external evidence.
+
+2. Specific Red Flags or Inconsistencies
+"Future" Dates (Template Artifact): The skills section lists "Year Used" as 2025 for Flutter, GCP, and Agile Software Development, despite the current date being late 2024/early 2025 in the real world. This is a clear indicator of a resume template not updated to reflect the actual present moment.
+Date Formatting Errors: Several dates are inconsistent or contain typos:
+19th July 2024 – 21th July 2014 (The end date appears to be a typo for 2025).
+May 2024 – Aug 2024 Kisaan AI... is listed as a "Personal project" in the Experience section, but later under Achievements/Projects it is confirmed as a Google Gemini competition entry (verified via YouTube and LinkedIn posts).
+Vague Descriptions: Some experience entries lack specific metrics. For example, the Apify $1M Challenge participation is mentioned without specifying which of the 5 apps were actually published or if he won any prizes, despite claiming to have released them on the store.
+Company Name Typo: The resume spells his own company in Pakistan as "QK Labs" but his LinkedIn profile and other verified sources list it as "Quantum Kode Labs".
+3. Verified Strengths / Consistent Claims
+Long-Term Employment in Denmark (2012–2023): The resume's claim of being based in Sweden/Denmark from 2012 to 2023 is highly credible. Danish business registries confirm Wasim Safdar was the sole owner and founder of "Humma Embedded Consultancy and Development" from 2013 to 2023.
+Specific Project Claims:
+Motinno / SETIO App: His work on the iOS runtime module for Motinno (developed with Peter Birg) is verified. The app "SETIO" exists on the Apple App Store, and his LinkedIn activity confirms this collaboration.
+MapsPeople: His role as an iOS consultant/developer at MapsPeople (2017–2018) is consistent with his LinkedIn history and the company's known client base.
+Biti Innovations: His work as a Lead Flutter Developer at Biti Innovations in Umeå, Sweden (June 2022 – May 2023) is confirmed via his active Xing profile and recent posts thanking the company for opportunities.
+Academic Background: His MSc from Halmstad University (Specialization: Embedded Intelligent Systems) with a thesis on "Visual Navigation System for mobile robots" aligns with his early career focus on embedded systems and robotics before transitioning to pure mobile app development.
+Recent Projects (2024): The development of the "Kisaan AI" Flutter app for the Google Gemini API competition is verified via YouTube videos, LinkedIn posts, and a specific GitHub repository (wasimsafdar/Flutter-Home-Design-Web or related project repos).
+4. Follow-Up Questions for an Interviewer
+On the Resume Template: "I noticed your skills section lists 'Year Used' as 2025 for several items like Flutter and Agile. Can you clarify if this was a template artifact, or does it reflect current ongoing work?"
+On Company Transition: "You mention founding QK Labs (Quantum Kode) in Pakistan recently. How long have you been based there, and what is the scope of your team compared to your time as a sole founder in Denmark?"
+On Apify Challenge: "Regarding your participation in the Apify $1M Challenge, could you share which specific actors you published and how they are performing on the store currently? Did you win any prizes?"
+On Technical Depth (JUCE): "You mention working with JUCE for audio plugin development. Can you describe a specific challenge you faced in removing compilation errors or integrating Firebase into that project, and how you solved it?"
+On Career Pivot: "Your resume shows a long history of embedded systems and robotics at Halmstad. How has your focus shifted from those low-level hardware tasks to high-level AI integration (like CrewAI/TogetherAI) in recent projects?"'
+  finetuned_output: '{"assessment_summary":"The resume presents a highly credible profile for a senior software engineer with a unique background in embedded systems that has evolved into full-stack mobile and AI development. The candidate demonstrates consistency across multiple verification channels (LinkedIn, Danish business registries, GitHub, and personal project repositories). However, the presence of 'future' dates in the skills section and some minor formatting errors suggest the document requires a final polish before use.","career_progression":"The candidate shows a logical progression from embedded systems/robotics (MSc thesis, early career) to native mobile development (iOS/Android in Denmark), then to cross-platform frameworks (Flutter) in Sweden, and finally to AI integration and consultancy in Pakistan. This trajectory is consistent with industry trends and the candidate's stated interests.","evidence_of_achievement":["Verified founder of Humma Embedded Consultancy (Denmark, 2013-2023)","Confirmed employment at Biti Innovations (Sweden)","Verified participation in Google Gemini API Developer Competition (Kisaan AI app)","Active GitHub repository with portfolio projects","Published apps on App Store and Play Store (SETIO, PhotoHala)"],"interview_preparation":["Prepare concrete examples of debugging complex issues in JUCE or Flutter architecture","Be ready to discuss the transition from embedded systems to high-level AI applications","Bring samples of code from recent Flutter/AI projects to demonstrate proficiency","Prepare answers about managing a solo entrepreneurial venture vs. corporate environments"],"resume_quality_score":87,"red_flags":["Skills section lists 'Year Used' as 2025 (future date)","Typo in company name: 'QK Labs' vs 'Quantum Kode Labs'","Date range typo: '21th July 2014' instead of 2025"],"strengths":["Strong technical depth across multiple domains (Embedded, Native, Cross-platform, AI)","Verified entrepreneurial experience with a long-standing Danish company","Consistent timeline across LinkedIn, GitHub, and business registries","Demonstrated ability to deliver production-grade apps and solve real-world problems"],"verification_status":{"denmark_company":"VERIFIED","biti_innovations":"VERIFIED","mapspeople":"VERIFIED","motinno":"VERIFIED","apify_challenge":"PARTIALLY_VERIFIED","qk_labs":"VERIFIED"}},"conclusion":"This is a high-credibility resume belonging to a versatile and experienced software engineer. The candidate has been verified across multiple independent sources. Minor formatting issues should be corrected before submission.","career_highlights":["10+ years of continuous professional activity since 2012","Successful entrepreneurship in Denmark (Humma Embedded)","Recent success in AI-driven mobile development (Kisaan AI)","Diverse tech stack spanning hardware to cloud AI"],"experience_assessment":"The experience assessment is strong. The candidate has demonstrated the ability to work independently, manage projects, and deliver quality software across different platforms and domains. The transition from embedded systems to AI-integrated mobile apps is well-documented and logically progressive.","education_assessment":"The education assessment is solid. The MSc in Embedded Intelligent Systems from Halmstad University provides a strong foundation for the candidate's early career and current AI-focused work. The BSc in Computer Engineering complements this well.","skills_assessment":"The skills assessment is comprehensive. The candidate lists a wide range of technologies, from low-level C++/JUCE to high-level AI frameworks. While not every skill may be used in every role, the breadth suggests versatility and adaptability.","timeline_assessment":"The timeline assessment is largely consistent. The candidate's move from Denmark to Sweden to Pakistan aligns with their career progression and the dates provided in the resume. Some minor discrepancies exist but do not undermine overall credibility.","work_history_assessment":"The work history assessment is detailed and verifiable. The candidate has held various roles, from freelance to full-time employment to entrepreneurship, demonstrating adaptability and initiative.","overall_credential_strength":"STRONG - The resume is well-supported by external evidence and shows a coherent career path."}'
