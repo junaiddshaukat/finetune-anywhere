@@ -1,0 +1,31 @@
+project_name: Qwen3-1.7B Tool-Calling LoRA Study
+slug: qwen3-1-7b-tool-calling-lora
+event: qwen-local-hackathon-2026
+members:
+- name: Ayesha Saleem
+  github: aysh34
+one_liner: LoRA fine-tune of Qwen3-1.7B that lifts full tool-call accuracy from 35.5% to 78.6% on 800 held-out prompts
+base_model: Qwen/Qwen3-1.7B
+training_tool: unsloth
+training_platform: kaggle
+method: lora
+dataset:
+  description: Salesforce xLAM function-calling 60k. 54,819 records kept after filtering; 4,000 training rows, 500 validation rows, 800 held-out evaluation prompts.
+  size: 4000
+  link: https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k
+model_link: https://huggingface.co/AyshSaleem/qwen3-1.7b-toolcall-lora-gguf
+quantization: Q4_K_M GGUF
+runtime: lm-studio
+hardware_tested: Lenovo Yoga 7i laptop, Intel Core i7-1355U, 16 GB RAM, Intel Iris Xe integrated graphics, no discrete GPU
+demo_video(X): https://x.com/ayeshasaleem85/status/2126689464986784107
+repo_link: https://github.com/aysh34/qwen3-1.7b-tool-calling-lora-study
+before_after:
+  prompt: "Flatten this complex nested list: [[1, [2, 3]], [4, [5, 6]], 7, [8, [9, 10]]]."
+  base_output: |
+    <tool_call>
+    {"name": "flatten_list", "arguments": {"nested_list": [[1, [2, 3]], [4, [5, 6]], 7, [8, [9, 10]]]}
+    </tool_call>
+  finetuned_output: |
+    <tool_call>
+    {"name": "flatten_list", "arguments": {"nested_list": [[1, [2, 3]], [4, [5, 6]], 7, [8, [9, 10]]]}}
+    </tool_call>
