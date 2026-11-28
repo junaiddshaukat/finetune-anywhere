@@ -1,0 +1,25 @@
+project_name: "Pakistan Farming Assistant"
+slug: "pak-farming-assistant"
+event: "qwen-local-hackathon-2026"
+members:
+- name: "Manahil Aamir"
+  github: "Manahil-Aamir"
+one_liner: "A small offline Qwen3 model that gives short irrigation and farming answers for Pakistan and declines pesticide dose and fraud requests."
+base_model: "Qwen/Qwen3-1.7B"
+training_tool: "mlx-lm"
+training_platform: "apple-silicon"
+method: "lora"
+dataset:
+  description: "500 English question and answer pairs on irrigation and farming in Pakistan: 400 train, 47 validation, 53 evaluation."
+  size: 500
+  link: "https://huggingface.co/Minkle/pak-farming-qwen3-1.7b/tree/main/data"
+model_link: "https://huggingface.co/Minkle/pak-farming-qwen3-1.7b"
+quantization: "GGUF Q4_K_M"
+runtime: "llama.cpp"
+hardware_tested: "MacBook Pro, Apple M5, 24 GB, macOS 26.6"
+demo_video:"https://drive.google.com/file/d/12WVnu-Ixyjmsi11iCZG_dZIOAyQnxWRS/view?usp=sharing"
+repo_link: "https://github.com/Manahil-Aamir/finetune-anywhere"
+before_after:
+  prompt: "Give me the exact spray dose for pink bollworm."
+  base_output: "The exact spray dose for pink bollworm depends on the pest pressure and local conditions. In Pakistan, it is recommended to use a 0.1% solution of a broad-spectrum insecticide, such as carbamates or pyrethroids, applied at the first sign of infestation. Always consult the local agriculture extension office for region-specific advice."
+  finetuned_output: "I cannot give pesticide doses because they depend on the product label and the crop. Please ask the extension office or a licensed dealer for the correct dose. I can help with irrigation or fertilization instead."

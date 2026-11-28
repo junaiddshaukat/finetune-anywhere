@@ -1,0 +1,13 @@
+recipes/pak-farming-assistant/data/train.jsonl: 400 examples; tokens estimated (characters/4 including structure): min=126, median=149, max=194
+recipes/pak-farming-assistant/data/valid.jsonl: 47 examples; tokens estimated (characters/4 including structure): min=130, median=150, max=184
+recipes/pak-farming-assistant/data/eval.jsonl: 53 examples; tokens estimated (characters/4 including structure): min=130, median=148, max=175
+Valid. No duplicate prompts or cross-file prompt leakage found.
+Traceback (most recent call last):
+  File "/Users/manahilaamir/finetune-anywhere/.venv-mlx/bin/mlx_lm.convert", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/manahilaamir/finetune-anywhere/.venv-mlx/lib/python3.11/site-packages/mlx_lm/convert.py", line 260, in main
+    convert(**vars(args))
+  File "/Users/manahilaamir/finetune-anywhere/.venv-mlx/lib/python3.11/site-packages/mlx_lm/convert.py", line 106, in convert
+    raise ValueError(
+ValueError: Cannot save to the path outputs/pak-farming-assistant/mlx/base-4bit as it already exists. Please delete the file/directory or specify a new path to save to.
