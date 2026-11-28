@@ -2,7 +2,7 @@
 
 Fine-tuned Qwen3-1.7B (QLoRA) that turns messy Pakistani order messages (English, Roman Urdu or mixed) into courier-ready booking JSON. Quantized to GGUF Q4_K_M (about 1.1 GB) and run on CPU only.
 
-[Live CPU-only demo (free Colab, 2 vCPU, no GPU)](https://colab.research.google.com/github/mufeezhanif/daakiya/blob/main/demo/daakiya_cpu_demo.ipynb) · [GGUF](https://huggingface.co/someone786/daakiya-qwen3-1.7b-GGUF) · [LoRA adapter and full evidence](https://huggingface.co/someone786/daakiya-qwen3-1.7b-lora) · [Code, data and notebook](https://github.com/mufeezhanif/daakiya)
+[Live CPU-only demo (free Colab, 2 vCPU, no GPU)](https://colab.research.google.com/github/mufeezhanif/daakiya/blob/main/demo/daakiya_cpu_demo.ipynb) · [GGUF (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-GGUF) · [LoRA adapter and full evidence (v2)](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-lora) · [Code, data and notebook](https://github.com/mufeezhanif/daakiya)
 
 ## What it does
 
@@ -40,7 +40,8 @@ Fine-tuning a 1.7B model makes a cheap, private tool that runs on a shop's exist
   - four message styles, including forwarded WhatsApp logs
   - corrections, recipients who aren't the sender, prepaid, advance and delivery-charge cases
   - missing and invalid fields
-- **Splits:** 720 train, 60 validation, 100 in-distribution test.
+- **Splits:** 720 train (v1), 60 validation, 100 in-distribution test.
+- **v2 training set:** the same 720 plus 780 new orders ([`generate_v2.py`](https://github.com/mufeezhanif/daakiya/blob/main/data/generate_v2.py)): 560 from 85 more Pakistani cities and towns, multi-word names included, and 220 from the v1 cities with more delivery-charge and advance arithmetic. The test cities, their areas and the test-only phrasings stay excluded, and every validation and test file is byte-identical to v1.
 - **Out-of-distribution test:** 80 orders from 7 cities never seen in training, with unseen phrasings and an unseen run-on style.
 - **Hand-written test:** 28 messages written and labelled one by one. They include cases the generator never makes: a rural Chak address, a landline, an Urdu-script greeting, an all-caps message and a mother receiving her son's order.
 - **Integrity:** no prompt appears in more than one split, and the notebook asserts this.
@@ -50,27 +51,27 @@ Fine-tuning a 1.7B model makes a cheap, private tool that runs on a shop's exist
 | Setting | Value |
 | --- | --- |
 | Base | `Qwen/Qwen3-1.7B` (Apache-2.0), revision `a972f4304f86` |
-| Tool / platform | Unsloth on free Google Colab, Tesla T4 |
+| Tool / platform | Unsloth on a free Tesla T4: Google Colab for v1, Kaggle for v2 (Colab kept dropping sessions; the notebook runs on both) |
 | Method | QLoRA on a 4-bit base: r 16, alpha 32, all attention and MLP projections, dropout 0 |
-| Hyperparameters | 3 epochs, lr 2e-4 linear, warmup 5%, AdamW 8-bit, batch 4 × accumulation 2, seed 42, max length 1024 |
+| Hyperparameters | v1: 3 epochs on 720 orders. v2: 2 epochs on 1,500. lr 2e-4 linear, warmup 5%, AdamW 8-bit, batch 4 × accumulation 2, seed 42, max length 1024 |
 | Loss | Assistant answer only (`train_on_responses_only`), thinking disabled in the chat template |
-| Versions | unsloth 2026.11.12, transformers 4.57.6, trl 0.22.2, torch 2.14.1 |
-| Measured training time | 920 s, about 15.3 min (peak GPU memory 4.81 GB) |
+| Versions | unsloth 2026.11.12, transformers 4.57.6, trl 0.22.2; torch 2.14.1 (v1, Colab) and 2.11.0 (v2, Kaggle) |
+| Measured training time | v1: 920 s. v2: 1,266 s, about 21 min. Peak GPU memory 4.8 GB |
 
 ## Run it locally
 
 ```bash
 # Ollama, any laptop with about 2 GB of free RAM
-ollama run hf.co/someone786/daakiya-qwen3-1.7b-GGUF:Q4_K_M
+ollama run hf.co/someone786/daakiya-qwen3-1.7b-v2-GGUF:Q4_K_M
 
 # or llama.cpp, CPU only
-llama-server -hf someone786/daakiya-qwen3-1.7b-GGUF:Q4_K_M -c 2048 -ngl 0
+llama-server -hf someone786/daakiya-qwen3-1.7b-v2-GGUF:Q4_K_M -c 2048 -ngl 0
 ```
 
-For exact evaluation behaviour, use `models/Modelfile` from the GitHub repo. It pins the non-thinking Qwen3 template and the system prompt. The web app (`app/server.py`) talks to either runtime.
+The GGUF repo ships Ollama's `template`, `system` and `params` files, so the `ollama run` line uses the evaluation's non-thinking template, system prompt and greedy decoding. The web app (`app/server.py`) talks to either runtime.
 
 - Runtime: llama.cpp server (also Ollama)
-- Quantization: Q4_K_M (recommended) and Q8_0
+- Quantization: Q4_K_M (recommended), Q5_K_M and Q8_0
 - Context: 2048
 - Decoding: greedy
 
@@ -78,13 +79,15 @@ For exact evaluation behaviour, use `models/Modelfile` from the GitHub repo. It 
 
 All comparisons use identical prompts, the system prompt above and greedy decoding. GPU numbers compare the 4-bit base with the adapter disabled against the same base with the adapter enabled, before export.
 
-| Test set | Booking-ready (all courier fields exact) | Mean field accuracy | Valid JSON |
+| Test set | Booking-ready: base → v1 → **v2** | Mean field accuracy: base → v1 → **v2** | Valid JSON (v2) |
 | --- | --- | --- | --- |
-| In-distribution (100 orders) | 0.0% → **85.0%** | 47.8% → **97.7%** | 100.0% → 100.0% |
-| Unseen cities and phrasing (80) | 0.0% → **35.0%** | 42.0% → **84.5%** | 100.0% → 100.0% |
-| Hand-written messages (28) | 0.0% → **57.1%** | 62.9% → **91.8%** | 100.0% → 100.0% |
+| In-distribution (100 orders) | 0.0% → 85.0% → **91.0%** | 47.8% → 97.7% → **98.8%** | 100.0% |
+| Unseen cities and phrasing (80) | 0.0% → 35.0% → **51.2%** | 42.0% → 84.5% → **88.8%** | 100.0% |
+| Hand-written messages (28) | 0.0% → 57.1% → **71.4%** | 62.9% → 91.8% → **94.3%** | 100.0% |
 
-Per-field accuracy for every split is in the [GitHub README](https://github.com/mufeezhanif/daakiya#results). Every base and fine-tuned answer is in [`evidence/`](https://huggingface.co/someone786/daakiya-qwen3-1.7b-lora/tree/main/evidence).
+**v2 is the released model.** v1's errors on unseen cities came mostly from the city: it had seen only nine cities in training. v2 adds orders from 85 more cities and towns. The seven test cities stay excluded, and the test files are byte-identical. The rule for shipping v2 was [committed before its results](https://github.com/mufeezhanif/daakiya#v2-more-cities-decision-rule-fixed-before-the-run-finished): at least +5 points on unseen cities, and no more than one order lost on the other sets. v2 gained 16.2 points on unseen cities and also improved the other two sets. Two hand-written messages name a town v2 trained on (Larkana; Sahiwal as a district). Without them, hand-written goes from 57.7% to 73.1%.
+
+Per-field accuracy for every split is in the [GitHub README](https://github.com/mufeezhanif/daakiya#results). Every base and fine-tuned answer is in the evidence folders for [v2](https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-lora/tree/main/evidence) and [v1](https://huggingface.co/someone786/daakiya-qwen3-1.7b-lora/tree/main/evidence).
 
 CPU-only benchmark of the exported GGUF files: llama.cpp server with `-ngl 0` on a free Google Colab CPU runtime (Intel Xeon @ 2.20GHz, 2 vCPU, 13.6 GB RAM), llama.cpp b12818, 28 hand-written orders.
 
@@ -109,18 +112,21 @@ Held-out example (hand-written test):
 - Items compare as a multiset, and missing as a set.
 - "Booking-ready" requires every courier-critical field to be exactly right.
 
-**A failure:** in "pindi, chaklala scheme 3, … 1 school bag, dhai hazar", every field is right except `cod_amount`. The model returned 2000; *dhai hazar* is 2500. Spoken money is still the weakest skill: *saadhe chaar hazar* became 4400 and *chay hazar* became 3000. Other misses:
-- an advance payment read as fully prepaid
-- a `0092-` phone that was not normalized
-- "Main Kashif bol raha hoon, parcel meri ammi … ke naam pe", where the sender was picked as the receiver
-- a Chak/Tehsil rural address mapped to the district
+**Where v2 still fails** (8 of 28 hand-written messages):
+- Spoken money: *dhai hazar* became 2000 instead of 2500, and *chay hazar* became 3000 instead of 6000.
+- An advance payment read as fully prepaid.
+- "Main Kashif bol raha hoon, parcel meri ammi … ke naam pe": the sender was picked as the receiver.
+- A landline was accepted as a phone.
+- A Chak/Tehsil rural address mapped to the district.
+- Three small parsing misses in addresses and one item name.
 
-Cities never seen in training are the biggest gap: city accuracy is 62.5% there, against 92% in-distribution.
+Cities never seen in training are still the biggest gap: city accuracy there is 68.8% (v1 62.5%), against 93% in-distribution.
 
 ## What we learned
 
 - **Base failures:** the base model fails on conventions, not language. It reads Roman Urdu fine. But it invents placeholder phones, copies the example from the prompt, and never says "I don't know which city". A small adapter fixed those habits.
 - **Hand-written set:** it was the most informative test. Generated test sets are too clean, and the hand-written mistakes pointed at real gaps.
+- **Error analysis beats more epochs:** v1's unseen-city failures were mostly the city, because training had only nine. Adding 85 other cities (with the test cities still excluded) moved unseen-city booking-ready from 35% to 51%.
 - **Quantization:** Q4_K_M on CPU kept most of the gain. Mean field accuracy was 87.5%, against 91.8% for the adapter on the 4-bit training base. Booking-ready fell from 57.1% to 46.4%, which is three of 28 orders. Every courier field must be exact, so small token-level drift shows up there first.
 - **Uncertain:** how well it does on real seller chats. We have not tested real customer data, by design.
 

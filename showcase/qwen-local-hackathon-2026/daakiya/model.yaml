@@ -12,14 +12,14 @@ training_platform: colab
 method: qlora
 dataset:
   description: >-
-    720 synthetic WhatsApp/Instagram COD order messages (English, Roman Urdu, mixed) with exact JSON labels
-    computed from the generator's own specification; 60 validation. No real customer data. Held-out tests:
-    100 in-distribution, 80 out-of-distribution (7 unseen cities, unseen phrasing and style) and 28 hand-written
-    messages labelled one by one. No prompt appears in two splits.
-  size: 720
+    1,500 synthetic WhatsApp/Instagram COD order messages (English, Roman Urdu, mixed) from 94 Pakistani cities,
+    with exact JSON labels computed from the generator's own specification; 60 validation. No real customer data.
+    Held-out tests: 100 in-distribution, 80 out-of-distribution (7 cities never in training, unseen phrasing and
+    style) and 28 hand-written messages labelled one by one. No prompt appears in two splits.
+  size: 1500
   link: https://github.com/mufeezhanif/daakiya/tree/main/data
-model_link: https://huggingface.co/someone786/daakiya-qwen3-1.7b-GGUF
-quantization: GGUF Q4_K_M (recommended, about 1.1 GB) and Q8_0, exported with Unsloth/llama.cpp from the merged model
+model_link: https://huggingface.co/someone786/daakiya-qwen3-1.7b-v2-GGUF
+quantization: GGUF Q4_K_M (recommended, about 1.1 GB), Q5_K_M and Q8_0, exported with Unsloth/llama.cpp from the merged model
 runtime: llama.cpp
 hardware_tested: >-
   CPU only, no GPU: llama.cpp b12818 server with -ngl 0 on a free Google Colab CPU runtime
