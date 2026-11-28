@@ -13,11 +13,10 @@ dataset:
   description: "CC0-1.0 synthetic transactions with deterministic labels. 720 train, 160 validation, 160 test."
   size: 1040
   link: ""
-model_link: "PASTE_YOUR_PUBLIC_HUGGING_FACE_MODEL_URL"
+model_link: "https://huggingface.co/abdulla6h77/qwen-accountant-mini"
 quantization: Q4_K_M GGUF
 runtime: ollama
 hardware_tested: "Tesla T4 on Kaggle for training and evaluation. Windows PC with GTX 1060 6GB for local inference."
-demo_video: "PASTE_YOUR_PUBLIC_LINKEDIN_POST_URL"
 repo_link: ""
 before_after:
   prompt: "Our office stationery cost EUR 6,084.91 and was settled in cash immediately."
