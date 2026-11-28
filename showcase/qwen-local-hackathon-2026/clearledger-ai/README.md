@@ -64,7 +64,7 @@ Direct model test on the same documents (reported by our team member): the PO su
 
 Failure we found: the model returned `total` as null for the PO (the PDF shows Rs. 5,000,000) and for the invoice, and filled `missing_fields` with fields that were present or not expected for a GRN. Our app does not rely on those two fields (it computes totals from line items and checks missing fields itself), so the S0 result above is still correct. These total and missing-field errors are a model weakness we have not fixed.
 
-The rules engine is also tested on four scenarios (S0, S1, S2, S7) with a fixture extractor, see `docs/scenario_results.md`. S1, S2 and S7 are scenarios we defined ourselves, and 67 automated tests pass.
+The rules engine is also tested on four scenarios (S0, S1, S2, S7) with a fixture extractor, see `docs/scenario_results.md`. S1, S2 and S7 are scenarios we defined ourselves, and 68 automated tests pass.
 
 Other limitations: item matching uses name similarity, so very different names for the same item appear as unmatched. Real OCR for scanned files needs Tesseract and is untested. The currency is PKR only.
 
