@@ -15,7 +15,7 @@ dataset:
   link: https://github.com/junaiddshaukat/finetune-anywhere/tree/5d4714e1f7c2cc129c87377990a3a58420b62ee3/recipes/json-extractor/data
 model_link: https://huggingface.co/justahmed06/qwen3-1.7b-purchase-extractor-gguf
 quantization: Q4_K_M
-runtime: Ollama
+runtime: ollama
 hardware_tested: HP EliteBook laptop
 demo_video: https://www.linkedin.com/feed/update/urn:li:activity:7532518490122051584/
 repo_link: https://github.com/junaiddshaukat/finetune-anywhere
