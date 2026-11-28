@@ -1,0 +1,119 @@
+project_name: 'RegMap: regulatory circular to obligations and control gaps'
+slug: regmap
+event: qwen-local-hackathon-2026
+members:
+- name: Syed Khizar Rayaz
+  github: syedkhizarrayaz
+one_liner: Offline Qwen3-1.7B that extracts bank obligations from regulatory circulars and maps them to controls or GAPs
+base_model: Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+training_tool: other
+training_platform: colab
+method: lora
+dataset:
+  description: Original synthetic regulatory circulars (fictional regulators) with bank control libraries and gold JSON obligations,
+    quotes verified verbatim; 140 train (+126 automatic GAP-augmented copies for v2) / 10 valid / 30 held-out eval. MIT.
+  size: 180
+  link: https://huggingface.co/datasets/syedkhizarrayaz/regmap-obligations
+model_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF
+quantization: GGUF Q4_K_M (1.1 GB), file regmap-v2-qwen3-1.7b-q4_k_m.gguf
+runtime: ollama
+hardware_tested: Windows 11 laptop, Intel Core i5-1235U, 16 GB RAM, no discrete GPU (CPU only)
+demo_video: https://www.linkedin.com/feed/update/urn:li:activity:7532488460012609536/
+repo_link: https://huggingface.co/syedkhizarrayaz/RegMap-Qwen3-1.7B-GGUF/tree/main/code
+before_after:
+  prompt: '[ev-009, held-out] CONTROL LIBRARY:
+
+    C1: All card-on-file payments with merchants and wallets are routed through the card network tokenization service.
+
+    C2: The bank''s payment gateway stores card numbers in encrypted form with keys held in a hardware security module.
+
+    C3: Device token provisioning requires a one-time password sent to the cardholder''s registered mobile number.
+
+    C4: Cardholders receive SMS alerts for card transactions above PKR 5,000.
+
+    C5: The token vault is hosted in the bank''s payment-card-industry certified data centre.
+
+    C6: Information Security commissions an external penetration test of the token vault every 18 months.
+
+    C7: Customers can view and delete their active tokens in the mobile banking app.
+
+
+    CIRCULAR:
+
+    Circular No. 19 of 2026 – Subject: Card Tokenization for Card-on-File and Device-Based Transactions
+
+    To: All Card Issuing Banks and Payment Service Providers
+
+
+    1.1 Background. Data compromises at e-commerce merchants during 2025 exposed more than 300,000 card numbers stored for
+    recurring payments. Tokenization replaces the card number with a surrogate value that is useless outside the specific
+    merchant or device for which it was issued. Merchants that stored card numbers for subscription billing were the primary
+    target, and several breaches went undetected for months.
+
+
+    1.2 In this circular, ''token vault'' means the system that stores the mapping between tokens and card numbers. ''Primary
+    account number'' means the full card number embossed or printed on the card.
+
+
+    2.1 Issuers shall ensure that card-on-file transactions with merchants and wallet providers are processed using network
+    or issuer tokens. Payment service providers shall not store primary account numbers, whether in clear or encrypted form,
+    after 30 September 2027. Acquirers are encouraged to support merchants in planning their migration well ahead of that
+    date.
+
+
+    2.2 Token provisioning to a new device shall require step-up authentication of the cardholder through a one-time password
+    or biometric check, and the issuer shall send the cardholder a real-time alert each time a token is provisioned.
+
+
+    2.3 The token vault shall be hosted in an environment certified under the payment card industry data security standard
+    and shall be subject to an independent penetration test at least annually. Cardholders may find such features useful for
+    managing recurring subscriptions.
+
+
+    2.4 Issuers are encouraged to allow cardholders to view and delete active tokens through their mobile banking applications,
+    and may consider offering tokens with merchant-specific spending limits. The Central Bank will review industry progress
+    on tokenization in the fourth quarter of 2027 and may issue further instructions on device-based transactions at that
+    time.
+
+
+    3.1 This circular supersedes paragraph 6 of Circular No. 2 of 2020.'
+  base_output: "{\n  \"obligations\": [\n    {\n      \"ref\": \"1.1\",\n      \"quote\": \"Data compromises at e-commerce\
+    \ merchants during 2025 exposed more than 300,000 card numbers stored for recurring payments.\",\n      \"obligation\"\
+    : \"Issuers must ensure data security to prevent exposure of card numbers.\",\n      \"type\": \"report\",\n      \"deadline\"\
+    : \"2027-09-30\",\n      \"category\": \"Data Protection\"\n    },\n    {\n      \"ref\": \"2.1\",\n      \"quote\": \"\
+    Issuers shall ensure that card-on-file transactions with merchants and wallet providers are processed using network or\
+    \ issuer tokens.\",\n      \"obligation\": \"Issuers must use network or issuer tokens for card-on-file transactions.\"\
+    ,\n      \"type\": \"must\",\n      \"deadline\": null,\n      \"category\": \"AML/CFT\"\n    },\n    {\n      \"ref\"\
+    : \"2.2\",\n      \"quote\": \"Token provisioning to a new device shall require step-up authentication of the cardholder\
+    \ through a one-time password or biometric check, and the issuer shall send the cardholder a real-time alert each time\
+    \ a token is provisioned.\",\n      \"obligation\": \"Issuers must require step-up authentication and send real-time alerts\
+    \ for token provisioning.\",\n      \"type\": \"must\",\n      \"deadline\": null,\n      \"category\": \"AML/CFT\"\n\
+    \    },\n    {\n      \"ref\": \"2.3\",\n      \"quote\": \"The token vault shall be hosted in an environment certified\
+    \ under the payment card industry data security standard and shall be subject to an independent penetration test at least\
+    \ annually.\",\n      \"obligation\": \"Token vault must be hosted in a certified environment and undergo annual penetration\
+    \ tests.\",\n      \"type\": \"must\",\n      \"deadline\": null,\n      \"category\": \"Data Protection\"\n    },\n \
+    \   {\n      \"ref\": \"2.4\",\n      \"quote\": \"Issuers are encouraged to allow cardholders to view and delete active\
+    \ tokens through their mobile banking applications, and may consider offering tokens with merchant-specific spending limits.\"\
+    ,\n      \"obligation\": \"Issuers may allow cardholders to view and delete active tokens through mobile banking apps.\"\
+    ,\n      \"type\": \"must\",\n      \"deadline\": null,\n      \"category\": \"Consumer Protection\"\n    }\n  ]\n}"
+  finetuned_output: '{"obligations": [{"ref": "2.1", "quote": "Issuers shall ensure that card-on-file transactions with merchants
+    and wallet providers are processed using network or issuer tokens.", "obligation": "Issuers must ensure card-on-file transactions
+    with merchants and wallet providers use network or issuer tokens.", "type": "must", "deadline": null, "category": "Cybersecurity/IT",
+    "control": "C1"}, {"ref": "2.1", "quote": "Payment service providers shall not store primary account numbers, whether
+    in clear or encrypted form, after 30 September 2027.", "obligation": "Payment service providers must not store primary
+    account numbers in clear or encrypted form after 30 September 2027.", "type": "must_not", "deadline": "after 30 September
+    2027", "category": "Data Protection", "control": "GAP"}, {"ref": "2.2", "quote": "Device token provisioning to a new device
+    shall require step-up authentication of the cardholder through a one-time password or biometric check", "obligation":
+    "Issuers must require step-up authentication of device token provisioning through a one-time password or biometric check.",
+    "type": "must", "deadline": null, "category": "Cybersecurity/IT", "control": "C3"}, {"ref": "2.2", "quote": "the issuer
+    shall send the cardholder a real-time alert each time a token is provisioned", "obligation": "Issuers must send the cardholder
+    a real-time alert each time a token is provisioned.", "type": "notify", "deadline": "each time a token is provisioned",
+    "category": "Cybersecurity/IT", "control": "GAP"}, {"ref": "2.3", "quote": "The token vault shall be hosted in an environment
+    certified under the payment card industry data security standard", "obligation": "Issuers must host the token vault in
+    an environment certified under the payment card industry data security standard.", "type": "must", "deadline": null, "category":
+    "Cybersecurity/IT", "control": "C5"}, {"ref": "2.3", "quote": "shall be subject to an independent penetration test at
+    least annually", "obligation": "Issuers must have the token vault subjected to an independent penetration test at least
+    annually.", "type": "must", "deadline": "at least annually", "category": "Cybersecurity/IT", "control": "GAP"}, {"ref":
+    "2.4", "quote": "Cardholders may find such features useful for managing recurring subscriptions.", "obligation": "Cardholders
+    may find features allowing them to view and delete active tokens through their mobile banking apps useful for managing
+    recurring subscriptions.", "type": "must", "deadline": null, "category": "Consumer Protection", "control": "C7"}]}'
