@@ -17,7 +17,7 @@ model_link: 'https://huggingface.co/ahsanSiddiqui/qwen3-asr-1.7b-roman-urdu-lhw'
 quantization: 'fp16'
 runtime: 'transformers / qwen-asr / Gradio'
 hardware_tested: 'NVIDIA T4 GPU (Google Colab)'
-demo_video: 'Will update this'
+demo_video: 'https://lnkd.in/p/dsxervim'
 repo_link: 'https://github.com/99ahsanahmed/finetune-anywhere'
 before_after:
   prompt: 'Audio: "Delivery ko teen din hue hain, abhi tez bukhar aur badbudar pani aa raha hai."'
