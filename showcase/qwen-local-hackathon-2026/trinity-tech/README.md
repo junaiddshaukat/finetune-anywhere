@@ -36,13 +36,9 @@ Our first attempts taught us what to change. A model trained to recall facts fro
 Runtime: Ollama. Quantization: Q4_K_M. Training context length 1024; the local eval uses a 2048-token context.
 
 ```
-modelscope download --model <<owner/name>> --local_dir asset-bot
-cd asset-bot
 ollama create asset-bot -f Modelfile
 ollama run asset-bot
 ```
-
-(Check the ModelScope download command against its current docs. The `FROM` line in the Modelfile must name the downloaded `.gguf` file.)
 
 Send the table and the question in one message, for example:
 
