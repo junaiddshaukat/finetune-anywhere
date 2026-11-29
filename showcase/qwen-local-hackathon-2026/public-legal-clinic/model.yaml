@@ -17,7 +17,7 @@ model_link: https://huggingface.co/vagabond99/public-legal-clinic-qwen3-1.7b-v2
 quantization: Q4_K_M GGUF (llama.cpp via Unsloth)
 runtime: ollama
 hardware_tested: 'Training: Google Colab free Tesla T4. Inference: 2020 13-inch MacBook Pro, 2.3 GHz quad-core Intel Core i7, 32 GB RAM, CPU only (no GPU)'
-demo_video: https://lnkd.in/p/dT_7ppzw
+demo_video: https://x.com/the_city_dude/status/2126998041291047122
 repo_link: ''
 before_after:
   prompt: The government wants to build a new highway and has issued a notification that my agricultural land is needed for this public purpose. I received a notice to appear and state my objections, but I am not sure how much time I have to file them. Where should I submit my objection and what is the deadline?
