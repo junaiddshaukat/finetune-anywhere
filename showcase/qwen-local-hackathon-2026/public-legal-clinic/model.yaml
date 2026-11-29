@@ -10,62 +10,64 @@ training_tool: unsloth
 training_platform: colab
 method: qlora
 dataset:
-  description: 'Synthetic, statute-grounded Q&A clinic cards in English, Urdu and Roman Urdu, generated with Qwen 3.7 Plus (Qwen Chat) from 10 Punjab and federal land/property statutes. Every example was machine-checked: cited Acts and section numbers must exist in the downloaded statute text, language and script must match, format and duplicates checked. 118 of 130 generated examples passed (113 train, 5 validation). Separate held-out test set of 30 questions whose answer keys are backed by word-for-word statute quotes, all verified by code.'
-  size: 118
+  description: 'Synthetic, statute-grounded clinic cards in English, Urdu and Roman Urdu, generated with Qwen 3.7 Plus (Qwen Chat) from 10 Punjab and federal land/property statutes. Every example was machine-checked: cited Acts and section numbers must exist in the downloaded statute text, language and script must match, format and duplicates checked. v2: 224 of 240 generated examples passed (213 train, 11 validation), covering all 11 issue categories plus 39 out-of-scope questions. About half of the training examples have the top 3 law sections from our offline search placed above the question, so the model learns to use retrieved law text (RAFT-style). Separate held-out test set of 30 questions, each asked with and without search, with answer keys backed by word-for-word statute quotes verified by code.'
+  size: 224
   link: ''
-model_link: 'https://huggingface.co/vagabond99/public-legal-clinic-qwen3-1.7b'
+model_link: https://huggingface.co/vagabond99/public-legal-clinic-qwen3-1.7b-v2
 quantization: Q4_K_M GGUF (llama.cpp via Unsloth)
 runtime: ollama
 hardware_tested: 'Training: Google Colab free Tesla T4. Inference: 2020 13-inch MacBook Pro, 2.3 GHz quad-core Intel Core i7, 32 GB RAM, CPU only (no GPU)'
-demo_video: 'https://lnkd.in/p/dT_7ppzw'
+demo_video: https://lnkd.in/p/dT_7ppzw
 repo_link: ''
 before_after:
   prompt: The government wants to build a new highway and has issued a notification that my agricultural land is needed for this public purpose. I received a notice to appear and state my objections, but I am not sure how much time I have to file them. Where should I submit my objection and what is the deadline?
-  base_output: "**Issue:**  \nYou are being notified by the government that your agricultural land is required for a new highway project, and you are required to appear and state your objections. You are unsure of the time frame in which you must file your objections and where to submit them.\n\n**Where to submit your objection:**  \nYou should submit your objection to the **Land Records Office** (Awami Qanooni Khana) or the **Land Registration Office** in the **district where your land is located**. These offices are responsible for handling land-related disputes and objections related to public infrastructure projects.\n\n**Deadline:**  \nThe deadline for filing objections is typically **within 15 days** from the date of the notice. However, this may vary depending on the specific project and the jurisdiction. It is advisable to check the exact deadline with the local office or the **Land Records Office**.\n\n**Documents required:**  \nYou may need to submit the following documents:  \n\
-    - A copy of your land title or ownership proof.  \n- A copy of the government’s notification or notice of the highway project.  \n- Any supporting documents related to your land use (e.g., land use certificate, agricultural records, etc.).  \n- A written objection to the government’s proposal.\n\n**Next Steps:**  \n1. **Submit your objection** to the Land Records Office in your district.  \n2. **Follow up** with the office to confirm the submission and the deadline.  \n3. **Prepare your documents** in advance and ensure they are complete and accurate.\n\n**What to do if refused or delayed:**  \nIf the government refuses your objection or the process is delayed, you may need to:  \n- Appeal the decision to a higher authority.  \n- File a **petition for review** with the **Land Records Office** or the **Land Records Commission**.  \n- Seek legal assistance from a **registered lawyer** in your area.\n\n**Questions to ask a lawyer:**  \n- What is the exact deadline for filing objections?\
-    \  \n- Are there any legal grounds for challenging the government’s claim?  \n- What are the consequences of not filing within the deadline?  \n- Can I appeal the decision if it is refused?\n\n**Short Explanation:**  \nThe government is claiming your land for a public infrastructure project. You have a limited time to object to this claim. You must file your objection with the local Land Records Office, and the deadline is typically 15 days from the notice. If you don’t act within this time, the government may proceed with the project without your objection. It is advisable to consult a lawyer to understand your rights and options.\n\nIf you need further assistance, please provide the name of the district and the office where you received the notice."
+  base_output: "**Issue:**  \nYou are being notified by the government that your agricultural land is required for a new highway project, and you are required to appear and state your objections. You are unsure of the time frame in which you must file your objections and where to submit them.\n\n**Where to submit your objection:**  \nYou should submit your objection to the **Land Records Office** (Awami Qanooni Khana) or the **Land Registration Office** in the **district where your land is located**. These offices are responsible for handling land-related disputes and objections related to public infrastructure projects.\n\n**Deadline:**  \nThe deadline for filing objections is typically **within 15 days** from the date of the notice. However, this may vary depending on the specific project and the jurisdiction. It is advisable to check the exact deadline with the local office or the **Land Records Office**.\n\n**Documents required:**  \nYou may need to submit the following documents:  \n- A copy of your land title or ownership proof.  \n- A copy of the government’s notification or notice of the highway project.  \n- Any supporting documents related to your land use (e.g., land use certificate, agricultural records, etc.).  \n- A written objection to the government’s proposal.\n\n**Next Steps:**  \n1. **Submit your objection** to the Land Records Office in your district.  \n2. **Follow up** with the office to confirm the submission and the deadline.  \n3. **Prepare your documents** in advance and ensure they are complete and accurate.\n\n**What to do if refused or delayed:**  \nIf the government refuses your objection or the process is delayed, you may need to:  \n- Appeal the decision to a higher authority.  \n- File a **petition for review** with the **Land Records Office** or the **Land Records Commission**.  \n- Seek legal assistance from a **registered lawyer** in your area.\n\n**Questions to ask a lawyer:**  \n- What is the exact deadline for filing objections?  \n- Are there any legal grounds for challenging the government’s claim?  \n- What are the consequences of not filing within the deadline?  \n- Can I appeal the decision if it is refused?\n\n**Short Explanation:**  \nThe government is claiming your land for a public infrastructure project. You have a limited time to object to this claim. You must file your objection with the local Land Records Office, and the deadline is typically 15 days from the notice. If you don’t act within this time, the government may proceed with the project without your objection. It is advisable to consult a lawyer to understand your rights and options.\n\nIf you need further assistance, please provide the name of the district and the office where you received the notice."
   finetuned_output: '**Public Legal Clinic**
 
 
-    **Issue:** Public purpose acquisition
+    **Issue:** Acquisition of land for public purpose
 
 
-    **Where to go:** Civil Court
+    **Where to go:** Collector
 
 
-    **Law:** THE PUNJAB LAND REVENUE ACT 1962, Section 12; THE PUNJAB LAND REVENUE ACT 1962, Section 13
+    **Law:** THE PUNJAB LAND ACQUISITION ACT 1894, Section 5; THE PUNJAB LAND ACQUISITION ACT 1894, Section 5A
 
 
-    **Time limit:** the law does not state one
+    **Time limit:** thirty days from the date of the notification
 
 
     **Documents to gather:**
 
-    - Original land record
+    - Copy of the notification
 
-    - Copy of the government''s public purpose acquisition notice
+    - CNIC
 
-    - Any documents showing the land is agricultural
+    - Proof of ownership
+
+    - Any documents showing agricultural use
 
 
     **Next steps:**
 
-    1. Submit your objection in writing to the concerned Collector within the time stated in the public purpose acquisition notice.
+    1. Read the notification carefully and note the purpose and approximate area of the land.
 
-    2. If you are not satisfied with the Collector''s decision, appeal to the Civil Court.
+    2. Within thirty days of the notification, write a written objection stating your reasons.
+
+    3. Submit your objection to the Collector at the address mentioned in the notification.
 
 
-    **If you are refused or delayed:** Appeal to the Civil Court
+    **If you are refused or delayed:** Appeal to the Assistant Collector
 
 
     **Questions to ask your lawyer:**
 
-    - Can the Collector impose a time limit on my objection?
+    - Is the time limit thirty days from the date of the notification?
 
-    - Can I appeal to the High Court if the Collector refuses my objection?
+    - Can I file my objection in a different district?
 
 
-    **In simple words:** If the government says your land is needed for public purpose, you have a limited time to object. If you don''t, the government can take your land without a fair hearing.
+    **In simple words:** The Collector has thirty days to publish the notice. You can file your objection in the district where the land is located, and the Collector must publish the notice in the official Gazette.
 
 
     _This is general legal information to help you ask the right questions, not legal advice._'
