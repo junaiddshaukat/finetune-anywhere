@@ -1,0 +1,25 @@
+project_name: 'LogSentinel'
+slug: 'zara-amir'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Zara Amir'
+  github: 'zara-amir'
+one_liner: 'Offline Qwen3 1.7B model that turns raw production logs into structured incident triage JSON and flags leaked secrets.'
+base_model: 'Qwen/Qwen3-1.7B'
+training_tool: 'unsloth'
+training_platform: 'colab'
+method: 'lora'
+dataset:
+  description: 'Synthetic DevOps, Kubernetes, CI/CD, database, TLS, and credential leak incident logs with deterministic JSON triage targets (120 train, 15 held out test).'
+  size: 135
+  link: 'https://www.modelscope.ai/models/zaraamir/logsentinel-qwen3-1.7b-gguf'
+model_link: 'https://www.modelscope.ai/models/zaraamir/logsentinel-qwen3-1.7b-gguf'
+quantization: 'q4_k_m'
+runtime: 'ollama'
+hardware_tested: 'Google Colab T4 GPU and Windows Laptop'
+demo_video: 'https://lnkd.in/p/dscpgbEt'
+repo_link: 'https://github.com/zara-amir/finetune-anywhere'
+before_after:
+  prompt: '2026-11-29T05:12:44Z WARN [vault-proxy-gateway] x509: certificate validity window < 48h on port 443 | db_uri=postgres://admin:P@ssw0rdProd2026!@10.0.1.5:5432/core'
+  base_output: "<think> Okay, let's see. The user provided a log entry and wants it converted into a minified JSON with specific keys... (truncated inside reasoning block without producing valid JSON)"
+  finetuned_output: '{"subsystem":"TLS_SECURITY","severity":"P2_WARN","release_blocker":false,"contains_secret":true,"root_cause_code":"ERR_TLS_CERT_EXPIRING","remediation_cmd":"certbot renew --nginx --force-renewal"}'
