@@ -1,0 +1,25 @@
+project_name: 'Causal Reasoning with Qwen3 1.7B'
+slug: 'causal-qwen'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Muhammad Mudassir'
+  github: '10mudassir007'
+one_liner: 'Fine-tuned Qwen3-1.7B for yes/no causal questions: 54% to 82% accuracy on 100 held-out prompts.'
+base_model: 'unsloth/Qwen3-1.7B'
+training_tool: unsloth
+training_platform: colab
+method: lora
+dataset:
+  description: 'CLadder full_v1.5_default plus rebalanced Corr2Cause train; 6,786 training rows after filtering and 100 held-out rows (50 per source)'
+  size: 6786
+  link: 'https://huggingface.co/datasets/causalnlp/CLadder'
+model_link: 'https://huggingface.co/mudassir032/qwen3-1.7b-causal-lora'
+quantization: '4-bit base load during training; LoRA adapter only (no GGUF export yet)'
+runtime: transformers
+hardware_tested: 'Training: Colab T4 GPU. Local: Ryzen 5 5650U, 16 GB RAM, AMD Radeon RX Vega 7 (CPU inference)'
+demo_video: 'https://lnkd.in/p/drayj_4C'
+repo_link: 'https://github.com/10mudassir007/finetune-anywhere'
+before_after:
+  prompt: 'Imagine a self-contained, hypothetical world with only the following conditions, and without any unmentioned factors or causal relationships: Season has a direct effect on sprinkler and weather. Weather has a direct effect on ground. Sprinkler has a direct effect on ground. The overall probability of rainy season is 34%. The probability of dry season and wet ground is 23%. The probability of rainy season and wet ground is 17%. Is the chance of wet ground smaller when observing rainy season?'
+  base_output: "The overall probability of rainy season is 34%, and the probability of wet ground is 23%. The probability of rainy season and wet ground is 17%. Since the probability of wet ground is 23% and the probability of rainy season and wet ground is 17%, the chance of wet ground is smaller when observing rainy season. \n\nAnswer: Yes"
+  finetuned_output: 'Answer: No'
