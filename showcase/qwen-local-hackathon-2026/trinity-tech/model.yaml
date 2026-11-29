@@ -1,15 +1,9 @@
-# Submission form, not a published entry. Complete it in your own entry folder.
-#
-# You only need to do one of: fine-tune, quantize, or run a Qwen model locally.
-# Did not fine-tune? Set training_tool, training_platform and method to none,
-# and leave model_link, quantization and before_after empty if they do not apply.
-# Fine-tuned? model_link and a real before_after are required.
 project_name: 'Pakistan Flood Intelligence: asset-bot'
 slug: 'pakistan-flood-intelligence-asset-bot'
 event: 'Qwen Local Hackathon'
 members:
-- name: 'Mehreen'
-  github: 'mehreen1919'
+- name: 'Mehreen Adeel' 'Azka Falak Sher' 'Javeria'
+  github: 'mehreen1919' 'this-azkafalak23' 'Javeria556'
 one_liner: 'Qwen3-1.7B fine-tuned to answer questions from a pasted table of flood-damaged infrastructure assets, and to refuse when the table does not have the answer.'
 base_model: 'Qwen3-1.7B'
 training_tool: 'Unsloth (finetune-anywhere Colab notebook)'
@@ -19,13 +13,12 @@ dataset:
   description: 'Synthetic flood-asset records modelled on the NDMA 2025 assessment, turned into table-in-prompt Q&A with fixed refusals. 900 train, 60 validation, 100 evaluation examples, split by area.'
   size: 900
   link: 'https://github.com/mehreen1919/Pakistan-Flood-Intelligence-Qwen-2026-/blob/main/data_clean/asset_recovery_clean.csv'
-model_link: '<<ModelScope link: False'
+model_link: 'https://huggingface.co/mehreen0812/Pakistan-Flood-Intelligence'
 quantization: 'GGUF Q4_K_M'
 runtime: 'Ollama'
 hardware_tested: 'Training on Colab T4'
-# Hackathon entries: link your public LinkedIn or X demo post that tags
-# M Junaid and Qwen Pakistan and uses #QwenLocalHackathon.
-demo_video: '<<link to your public LinkedIn or X demo post>>'
+
+demo_video: 'https://lnkd.in/p/dCcnGQNS' 'https://youtu.be/47bvE6g7sto'
 repo_link: 'https://github.com/mehreen1919/Pakistan-Flood-Intelligence-Qwen-2026-'
 before_after:
   prompt: |
