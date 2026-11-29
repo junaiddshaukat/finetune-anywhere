@@ -134,7 +134,7 @@ Thanks to Qwen for the base model, Unsloth and TRL for the training stack, and t
 
 ## Before opening the PR
 
-1. Fill the remaining `TODO` above and the `demo_video` placeholder in `model.yaml`.
+1. The `demo_video` link in `model.yaml` points to the public demo post; fill any remaining `TODO` above.
 2. The HF repo `https://huggingface.co/mudassir032/qwen3-1.7b-causal-lora` is public with a model card; replace its `XX.X%` placeholders and correct its held-out count and base ID.
 3. Post the demo publicly on LinkedIn or X, tag **M Junaid** and **Qwen Pakistan**, use **#QwenLocalHackathon**, and put that post URL in `demo_video`.
 4. Send `run-evidence.zip` (built from `res_0shot.csv` and `res_ft_0shot.csv`) to the maintainer if you want real examples added to the project README.
