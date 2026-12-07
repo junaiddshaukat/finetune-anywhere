@@ -9,6 +9,10 @@ A free online hackathon organized by **Qwen Pakistan**. Build something useful w
 
 [Event page](https://luma.com/zymwkh7c) · [Qwen Pakistan community on WhatsApp](https://chat.whatsapp.com/KJ7NTEU86UKEdphUQI2vOP)
 
+## Certificates
+
+Everyone who submitted a project has a certificate. **[Find yours](https://junaiddshaukat.github.io/finetune-anywhere/certificates/)**: search your name, GitHub username or certificate ID, then download it as PNG or PDF or add it to your LinkedIn profile. Each certificate has its own page that anyone can open to verify it.
+
 ## The challenge
 
 Pick a task you can explain and solve it with a small Qwen model. Fine-tuning is optional: running a Qwen model locally in a useful app counts. If you fine-tune, publish the model and real held-out before/after examples. Every entry needs a clear demo video and a write-up another person can follow. Use data you have permission to use and follow the base model's license.

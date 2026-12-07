@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates · Qwen Local Hackathon 2026</title>
+<meta name="description" content="Find, verify and download your Qwen Local Hackathon 2026 certificate. Organised by Qwen Pakistan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qwen Local Hackathon 2026 certificates">
+<meta property="og:description" content="Find, verify and download your certificate. 95 builders, 64 projects.">
+<meta property="og:image" content="https://junaiddshaukat.github.io/finetune-anywhere/certificates/assets/og.png">
+<meta property="og:url" content="https://junaiddshaukat.github.io/finetune-anywhere/certificates/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/qwen-logo-blue.svg" type="image/svg+xml">
+<style id="cert-style">
+  @font-face {
+    font-family: "Bricolage";
+    src: url("assets/BricolageGrotesque.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: block;
+  }
+  .sheet {
+    --blue: #1A2FFF; --ledge: #1323D0; --navy: #0B1060; --paper: #F4F5FF; --ink: #2B3175;
+    --muted: #5A63C9; --gold: #FFC61A; --silver: #D9DCEF; --bronze: #F0B98A; --pill: #97A1FF;
+    position: relative; overflow: hidden; box-sizing: border-box;
+    width: 297mm; height: 210mm;
+    padding: 52px 64px 56px;
+    font-family: "Bricolage", system-ui, sans-serif;
+    color: var(--paper); text-align: left;
+    background:
+      radial-gradient(circle, rgba(244,245,255,.13) 1.3px, transparent 1.8px) 13px 13px / 30px 30px,
+      var(--blue);
+    display: flex; flex-direction: column;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet *, .sheet *::before, .sheet *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* big faint mark behind participation certificates */
+  .sheet .c-mark { position: absolute; right: -96px; top: 120px; width: 520px; height: 520px; opacity: .085; pointer-events: none; }
+  .sheet.winner .c-mark { display: none; }
+
+  .sheet .c-head { display: flex; align-items: center; justify-content: space-between; position: relative; }
+  .sheet .c-brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 500; letter-spacing: -.01em; }
+  .sheet .c-brand img { width: 46px; height: 46px; }
+  .sheet .c-pill { border: 2px solid var(--pill); border-radius: 999px; padding: 9px 24px 10px; font-size: 19px; font-weight: 500; letter-spacing: -.005em; }
+
+  .sheet .c-main { position: relative; flex: 1; display: flex; align-items: center; gap: 40px; }
+  .sheet .c-text { flex: 1; min-width: 0; }
+  .sheet .c-eyebrow { color: var(--gold); font-weight: 700; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 22px; }
+  .sheet .c-lead { font-size: 22px; font-weight: 400; opacity: .82; margin-bottom: 6px; }
+  .sheet .c-name {
+    font-weight: 800; font-size: 86px; line-height: 1.02; letter-spacing: -.035em;
+    font-variation-settings: "opsz" 48; white-space: nowrap; padding-bottom: 6px;
+  }
+  .sheet .c-name .dot { color: var(--gold); }
+  .sheet .c-body { margin-top: 18px; font-size: 21px; line-height: 1.45; font-weight: 400; max-width: 720px; color: rgba(244,245,255,.9); }
+  .sheet .c-body b { font-weight: 700; color: var(--paper); }
+  .sheet .c-body .hl { color: var(--gold); font-weight: 700; }
+
+  /* place card for winners: same shape as the winners post */
+  .sheet .c-place {
+    display: none; flex: none; width: 236px; height: 262px; border-radius: 30px;
+    background: var(--gold); color: var(--navy); box-shadow: 0 12px 0 var(--ledge);
+    flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .sheet.winner .c-place { display: flex; }
+  .sheet .c-place[data-place="2"] { background: var(--silver); }
+  .sheet .c-place[data-place="3"] { background: var(--bronze); }
+  .sheet .c-rank { font-size: 104px; font-weight: 800; letter-spacing: -.05em; line-height: .95; font-variation-settings: "opsz" 48; margin-top: -6px; }
+  .sheet .c-label { font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+
+  /* footer card */
+  .sheet .c-foot {
+    position: relative; display: grid; grid-template-columns: 1.1fr 1fr 1.4fr;
+    background: var(--paper); color: var(--ink);
+    border-radius: 26px; box-shadow: 0 10px 0 var(--ledge); padding: 22px 30px 20px;
+  }
+  .sheet .c-foot > div { padding: 0 24px; border-left: 1.5px solid #DADDF2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet .c-foot > div:first-child { padding-left: 0; border-left: 0; }
+  .sheet .c-k { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .sheet .c-v { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -.005em; }
+  .sheet .c-s { font-size: 14px; color: var(--ink); opacity: .85; margin-top: 2px; }
+  .sheet .c-sig { height: 58px; display: flex; align-items: flex-end; margin: -10px 0 2px -4px; }
+  .sheet .c-sig img { max-height: 64px; max-width: 240px; }
+  .sheet .c-sig-line { height: 1.5px; background: #C9CDEB; margin: 2px 0 8px; width: 88%; }
+  .sheet.nosig .c-sig, .sheet.nosig .c-sig-line { display: none; }
+  .sheet .nosig-only { display: none; }
+  .sheet.nosig .nosig-only { display: block; }
+  .sheet .c-id { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .sheet .c-verify { font-size: 12.5px; line-height: 1.35; color: var(--muted); margin-top: 3px; }
+</style>
+<style>
+  :root {
+    --blue: #1A2FFF; --ledge: #1323D0; --navy: #0B1060; --paper: #F4F5FF; --ink: #2B3175;
+    --muted: #5A63C9; --gold: #FFC61A; --silver: #D9DCEF; --bronze: #F0B98A; --pill: #97A1FF;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; font-family: "Bricolage", system-ui, sans-serif; color: var(--paper);
+    background:
+      radial-gradient(circle, rgba(244,245,255,.12) 1.2px, transparent 1.7px) 12px 12px / 28px 28px,
+      var(--blue);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 500; text-decoration: none; }
+  .brand img { width: 38px; height: 38px; }
+  .pill { border: 2px solid var(--pill); border-radius: 999px; padding: 7px 18px 8px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+
+  /* home */
+  .hero { margin: 72px 0 28px; }
+  .eyebrow { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font-size: clamp(48px, 9vw, 112px); line-height: .92; letter-spacing: -.04em; font-weight: 800; margin: 0; font-variation-settings: "opsz" 48; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .sub { font-size: clamp(17px, 2.2vw, 22px); margin: 22px 0 0; opacity: .92; max-width: 760px; line-height: 1.4; }
+  .sub b { font-weight: 700; }
+  .search {
+    margin-top: 34px; display: flex; align-items: center; gap: 12px;
+    background: var(--paper); border-radius: 22px; box-shadow: 0 8px 0 var(--ledge); padding: 6px 8px 6px 22px;
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--navy);
+    font: 500 clamp(18px, 2.4vw, 24px) "Bricolage", system-ui, sans-serif; padding: 16px 0;
+  }
+  .search input::placeholder { color: #8A90C9; }
+  .search:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .count { margin: 26px 0 12px; font-size: 15px; opacity: .85; min-height: 1.3em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 18px; }
+  .card {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start;
+    background: var(--paper); color: var(--ink); text-decoration: none; border-radius: 20px;
+    box-shadow: 0 7px 0 var(--ledge); padding: 18px 20px 16px; transition: transform .12s ease;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); outline: 0; }
+  .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .card .n { font-size: 21px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+  .card .p { grid-column: 1; font-size: 15px; line-height: 1.35; }
+  .card .i { grid-column: 1; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .badge { grid-row: 1 / span 2; grid-column: 2; font-size: 13px; font-weight: 700; color: var(--navy); border-radius: 10px; padding: 6px 10px; background: #E6E8F7; white-space: nowrap; }
+  .badge.p1 { background: var(--gold); } .badge.p2 { background: var(--silver); } .badge.p3 { background: var(--bronze); }
+  .help { margin-top: 36px; font-size: 15px; opacity: .85; line-height: 1.5; }
+  .help code { font-family: inherit; font-weight: 700; }
+
+  /* certificate view */
+  .back { display: inline-flex; align-items: center; gap: 8px; margin: 40px 0 18px; font-size: 16px; font-weight: 500; text-decoration: none; opacity: .9; }
+  .back:hover { opacity: 1; text-decoration: underline; }
+  .verified {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(244,245,255,.1); border: 1.5px solid rgba(244,245,255,.22); border-radius: 16px;
+    padding: 12px 16px; margin-bottom: 18px; font-size: 15px; line-height: 1.4;
+  }
+  .verified .tick { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 800; }
+  .stage { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: var(--blue);
+    box-shadow: 0 0 0 2px rgba(244,245,255,.45), 0 0 0 9px rgba(244,245,255,.10), 0 16px 0 var(--ledge); margin: 8px 0 6px; }
+  .stage .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;
+    border: 2px solid var(--pill); border-radius: 14px; background: transparent; color: var(--paper);
+    font: 600 16px "Bricolage", system-ui, sans-serif; padding: 12px 18px;
+  }
+  .btn:hover { background: rgba(244,245,255,.1); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .btn.primary:hover { background: #FFD24D; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; }
+  .details div { background: var(--paper); color: var(--ink); border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 0 var(--ledge); }
+  .details dt { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .details dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; color: var(--navy); word-break: break-word; }
+  .details a { color: var(--blue); }
+  .tip { margin-top: 26px; font-size: 14.5px; opacity: .85; line-height: 1.5; }
+  .notfound { margin-top: 60px; font-size: 20px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .2s; background: var(--navy); color: var(--paper); padding: 10px 16px; border-radius: 12px; font-size: 15px; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  footer.site { margin-top: 64px; font-size: 13.5px; opacity: .7; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .pill { display: none; } .hero { margin-top: 44px; } .back { margin-top: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .card, .toast { transition: none; } }
+
+  /* print: only the certificate, A4 landscape, so "Save as PDF" gives the real thing */
+  @media print {
+    @page { size: 297mm 210mm; margin: 0; }
+    html, body { width: 297mm; height: 210mm; margin: 0; background: #1A2FFF; overflow: hidden; }
+    body * { visibility: hidden; }
+    .stage, .stage * { visibility: visible; }
+    .stage { position: fixed; left: 0; top: 0; width: 297mm !important; height: 210mm !important; border-radius: 0; box-shadow: none; margin: 0; }
+    .stage .sheet { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="assets/qwen-logo-white.svg" alt="">Qwen Pakistan</a>
+    <div class="pill">Qwen Local Hackathon 2026</div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow">Certificates</p>
+      <h1>Get your<br><em>certificate.</em></h1>
+      <p class="sub"><b>95 builders</b> and <b>64 projects</b> at the Qwen Local Hackathon 2026.
+        Search your name, GitHub username or certificate ID.</p>
+      <label class="search">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Your name, GitHub username or ID" aria-label="Search certificates">
+      </label>
+    </section>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="results"></div>
+    <p class="help">Can't find your name, or is it spelled wrong? Message Muhammad Junaid in the Qwen Pakistan WhatsApp community
+      with your certificate ID or GitHub username.</p>
+  </main>
+
+  <main id="view" hidden>
+    <a class="back" href="./" id="back">← All certificates</a>
+    <div class="verified" id="verified"></div>
+    <div class="stage" id="stage">
+<!--CERT:START-->
+<div class="sheet" id="sheet">
+  <img class="c-mark" src="assets/qwen-logo-white.svg" alt="">
+  <div class="c-head">
+    <div class="c-brand"><img src="assets/qwen-logo-white.svg" alt="Qwen">Qwen Pakistan</div>
+    <div class="c-pill">Qwen Local Hackathon 2026</div>
+  </div>
+  <div class="c-main">
+    <div class="c-text">
+      <div class="c-eyebrow" data-slot="eyebrow">Certificate of Participation</div>
+      <div class="c-lead">This certifies that</div>
+      <div class="c-name" data-slot="namebox"><span data-slot="name">Participant Name</span><span class="dot">.</span></div>
+      <p class="c-body" data-slot="body"></p>
+    </div>
+    <div class="c-place" data-slot="place">
+      <div class="c-rank" data-slot="rank">1st</div>
+      <div class="c-label">Place</div>
+    </div>
+  </div>
+  <div class="c-foot">
+    <div>
+      <div class="c-sig" data-slot="sig"></div>
+      <div class="c-sig-line"></div>
+      <div class="c-k nosig-only">Signed</div>
+      <div class="c-v">Muhammad Junaid</div>
+      <div class="c-s">Organizer, Qwen Local Hackathon 2026</div>
+    </div>
+    <div>
+      <div class="c-k">Event</div>
+      <div class="c-v">23–29 November 2026</div>
+      <div class="c-s">Online · Issued <span data-slot="issued"></span></div>
+    </div>
+    <div>
+      <div class="c-k">Certificate ID</div>
+      <div class="c-v c-id" data-slot="id">QLH26-000-0</div>
+      <div class="c-verify" data-slot="verify"></div>
+    </div>
+  </div>
+</div>
+<!--CERT:END-->
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="dl-png" type="button">Download PNG</button>
+      <button class="btn" id="dl-pdf" type="button">Download PDF</button>
+      <a class="btn" id="li-add" target="_blank" rel="noopener">Add to LinkedIn profile</a>
+      <a class="btn" id="li-share" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <button class="btn" id="copy" type="button">Copy link</button>
+    </div>
+    <dl class="details" id="details"></dl>
+    <p class="tip">PDF: choose <b>Save as PDF</b> in the print dialog. When you post it, use <b>#QwenLocalHackathon</b>.
+      This page is the official record: anyone can open this link to check the certificate.</p>
+  </main>
+  <main id="missing" hidden>
+    <a class="back" href="./">← All certificates</a>
+    <p class="notfound">No certificate with that ID. Check the ID on your certificate, or search by name.</p>
+  </main>
+
+  <footer class="site">Qwen Local Hackathon 2026 · 23–29 November 2026 · organised by Qwen Pakistan ·
+    <a href="https://github.com/junaiddshaukat/finetune-anywhere">finetune-anywhere</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/html-to-image.js"></script>
+<script id="cert-script">
+  (() => {
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const ORD = {1: "1st", 2: "2nd", 3: "3rd"};
+
+    // Fill the certificate with one person's data. Resolves once fonts/images are ready and the name fits.
+    // d: {cert_id, name, project, type, place, issued, verify, total_projects, signature}
+    window.fill = async (d, sheet = document.getElementById("sheet")) => {
+      const win = d.type === "winner" || !!d.place;
+      const q = s => sheet.querySelector(`[data-slot="${s}"]`);
+      sheet.classList.toggle("winner", win);
+      q("eyebrow").textContent = win ? "Certificate of Achievement" : "Certificate of Participation";
+      q("name").textContent = d.name;
+      q("body").innerHTML = win
+        ? `won <span class="hl">${ORD[d.place]} place</span> at the Qwen Local Hackathon 2026 with <b>${esc(d.project)}</b>, `
+          + `chosen from ${esc(d.total_projects)} projects built in one week on small Qwen models that run locally.`
+        : `built and submitted <b>${esc(d.project)}</b> at the Qwen Local Hackathon 2026, a one-week online hackathon `
+          + `on fine-tuning, quantizing and running small Qwen models locally.`;
+      q("place").dataset.place = d.place || "";
+      q("rank").textContent = ORD[d.place] || "";
+      q("issued").textContent = d.issued;
+      q("id").textContent = d.cert_id;
+      // allow the long verify address to break after a slash
+      q("verify").innerHTML = d.verify ? `Verify at ${esc(d.verify).replace(/\//g, "/<wbr>")}` : "";
+      q("sig").innerHTML = d.signature ? `<img src="${esc(d.signature)}" alt="Signature">` : "";
+      sheet.classList.toggle("nosig", !d.signature);
+
+      await document.fonts.load('800 86px "Bricolage"');
+      await document.fonts.ready;
+      await Promise.all([...sheet.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+
+      // shrink the name until it fits on one line
+      const el = q("namebox"), box = el.parentElement;
+      let size = 86;
+      el.style.fontSize = size + "px";
+      while (el.scrollWidth > box.clientWidth && size > 40) { size -= 2; el.style.fontSize = size + "px"; }
+      return { nameSize: size, overflow: el.scrollWidth > box.clientWidth };
+    };
+  })();
+</script>
+<script>
+(() => {
+  const CFG = {"site_url":"https://junaiddshaukat.github.io/finetune-anywhere/certificates/","verify":"junaiddshaukat.github.io/finetune-anywhere/certificates","issued":"7 December 2026","total_projects":64,"issue_year":2026,"issue_month":12};
+  const ORD = { 1: "1st place", 2: "2nd place", 3: "3rd place" };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fold = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const slug = (s) => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let DATA = [], current = null;
+
+  const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); };
+  const award = (r) => r.place ? ORD[r.place] : "Participation";
+  const link = (r) => `${CFG.site_url}?id=${encodeURIComponent(r.id)}`;
+
+  // ---------- home / search
+  function card(r) {
+    return `<a class="card" href="?id=${encodeURIComponent(r.id)}" data-id="${esc(r.id)}">
+      <span class="n">${esc(r.name)}</span>
+      <span class="badge ${r.place ? "p" + r.place : ""}">${esc(r.place ? ORD[r.place] : "Participant")}</span>
+      <span class="p">${esc(r.project)}</span>
+      <span class="i">${esc(r.id)}${r.github ? " · @" + esc(r.github) : ""}</span></a>`;
+  }
+  function search(q) {
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    let list;
+    if (!terms.length) {
+      list = DATA.filter((r) => r.place).sort((a, b) => a.place - b.place);
+      $("#count").textContent = `Winners · start typing to find any of the ${DATA.length} certificates`;
+    } else {
+      list = DATA.filter((r) => terms.every((t) => r._hay.includes(t)));
+      $("#count").textContent = list.length ? `${list.length} certificate${list.length > 1 ? "s" : ""}` : "No match. Try part of your name or your GitHub username.";
+    }
+    $("#results").innerHTML = list.slice(0, 60).map(card).join("");
+  }
+
+  // ---------- certificate view
+  function fit() {
+    const stage = $("#stage"), sheet = stage.querySelector(".sheet");
+    const w = sheet.offsetWidth, h = sheet.offsetHeight, s = stage.clientWidth / w;
+    sheet.style.transform = `scale(${s})`;
+    stage.style.height = h * s + "px";
+  }
+  async function show(id) {
+    const r = DATA.find((x) => x.id.toLowerCase() === String(id).toLowerCase());
+    $("#home").hidden = true;
+    $("#view").hidden = !r;
+    $("#missing").hidden = !!r;
+    if (!r) { document.title = "Certificate not found · Qwen Local Hackathon 2026"; return; }
+    current = r;
+    document.title = `${r.name} · ${r.place ? "Certificate of Achievement" : "Certificate of Participation"} · Qwen Local Hackathon 2026`;
+    $("#verified").innerHTML = `<span class="tick" aria-hidden="true">✓</span>
+      <span><b>Verified certificate.</b> Issued by Qwen Pakistan to ${esc(r.name)} for the Qwen Local Hackathon 2026.</span>`;
+    fit();
+    await window.fill({
+      cert_id: r.id, name: r.name, project: r.project, place: r.place, type: r.place ? "winner" : "participation",
+      issued: CFG.issued, verify: CFG.verify, total_projects: CFG.total_projects, signature: "assets/signature.png",
+    }, $("#stage .sheet"));
+    fit();
+    const certName = `${r.place ? "Certificate of Achievement (" + ORD[r.place] + ")" : "Certificate of Participation"}, Qwen Local Hackathon 2026`;
+    const add = new URL("https://www.linkedin.com/profile/add");
+    Object.entries({ startTask: "CERTIFICATION_NAME", name: certName, organizationName: "Qwen Pakistan", issueYear: CFG.issue_year,
+      issueMonth: CFG.issue_month, certUrl: link(r), certId: r.id }).forEach(([k, v]) => add.searchParams.set(k, v));
+    $("#li-add").href = add.href;
+    $("#li-share").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(link(r));
+    $("#details").innerHTML = [
+      ["Name", esc(r.name)],
+      ["Project", r.pr ? `<a href="https://github.com/junaiddshaukat/finetune-anywhere/pull/${r.pr}">${esc(r.project)}</a>` : esc(r.project)],
+      ["Award", esc(award(r))],
+      ["Certificate ID", esc(r.id)],
+      ["Issued", esc(CFG.issued)],
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  }
+
+  async function downloadPng() {
+    const btn = $("#dl-png"), sheet = $("#stage .sheet");
+    btn.disabled = true; btn.textContent = "Preparing…";
+    try {
+      const opts = { pixelRatio: 2, width: sheet.offsetWidth, height: sheet.offsetHeight, style: { transform: "none" }, cacheBust: false };
+      await htmlToImage.toPng(sheet, opts); // first pass warms up font embedding (Safari)
+      const url = await htmlToImage.toPng(sheet, opts);
+      const a = document.createElement("a");
+      a.href = url; a.download = `${current.id}_${slug(current.name)}.png`; a.click();
+    } catch (e) {
+      console.error(e); toast("Couldn't make the PNG here. Try Download PDF instead.");
+    } finally { btn.disabled = false; btn.textContent = "Download PNG"; }
+  }
+
+  function route() {
+    const id = new URLSearchParams(location.search).get("id");
+    if (id) return show(id);
+    $("#home").hidden = false; $("#view").hidden = true; $("#missing").hidden = true;
+    document.title = "Certificates · Qwen Local Hackathon 2026";
+    search($("#q").value);
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.card, a.back, a.brand");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, "", a.getAttribute("href"));
+    route(); window.scrollTo(0, 0);
+  });
+  window.addEventListener("popstate", route);
+  window.addEventListener("resize", () => { if (!$("#view").hidden) fit(); });
+  $("#q").addEventListener("input", (e) => search(e.target.value));
+  $("#q").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const first = $("#results .card");
+    if (first) { history.pushState(null, "", first.getAttribute("href")); route(); window.scrollTo(0, 0); }
+  });
+  $("#dl-png").addEventListener("click", downloadPng);
+  $("#dl-pdf").addEventListener("click", () => window.print());
+  $("#copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link(current)); toast("Link copied"); } catch { prompt("Copy this link:", link(current)); }
+  });
+
+  fetch("certificates.json").then((r) => r.json()).then((rows) => {
+    DATA = rows.map((r) => ({ ...r, _hay: fold([r.name, r.github, r.id, r.project].join(" ")) }));
+    route();
+  });
+})();
+</script>
+</body>
+</html>
