@@ -1,0 +1,762 @@
+[
+ {
+  "id": "QLH26-001-1",
+  "name": "Abdul Samad",
+  "github": "samadpls",
+  "project": "onepass",
+  "place": null,
+  "pr": 1
+ },
+ {
+  "id": "QLH26-002-1",
+  "name": "Hassan Mahmood",
+  "github": "Hassanmahmood4",
+  "project": "EzLab",
+  "place": null,
+  "pr": 2
+ },
+ {
+  "id": "QLH26-003-1",
+  "name": "Daim Ali",
+  "github": "Daimx1214",
+  "project": "LoopTor",
+  "place": null,
+  "pr": 3
+ },
+ {
+  "id": "QLH26-003-2",
+  "name": "Hassan Raza",
+  "github": "hassanra12144",
+  "project": "LoopTor",
+  "place": null,
+  "pr": 3
+ },
+ {
+  "id": "QLH26-004-1",
+  "name": "Rehan Abrar",
+  "github": "Rehan-Abrar",
+  "project": "Roman Urdu tailor work-order compiler",
+  "place": null,
+  "pr": 4
+ },
+ {
+  "id": "QLH26-005-1",
+  "name": "Muhammad Abdullah",
+  "github": "iabdullah215",
+  "project": "apkscan-local",
+  "place": null,
+  "pr": 5
+ },
+ {
+  "id": "QLH26-007-1",
+  "name": "Ozal Tahir",
+  "github": "ozalt",
+  "project": "Urdu Speech to Text (Urdu script and Roman Urdu)",
+  "place": null,
+  "pr": 7
+ },
+ {
+  "id": "QLH26-008-1",
+  "name": "Abdul Moueed Ahmad",
+  "github": "abdul15x",
+  "project": "InternShield",
+  "place": null,
+  "pr": 8
+ },
+ {
+  "id": "QLH26-009-1",
+  "name": "Muhammad Qasim Ali",
+  "github": "Qasimali20",
+  "project": "Qwen Shield",
+  "place": 3,
+  "pr": 9
+ },
+ {
+  "id": "QLH26-010-1",
+  "name": "Muhammad Wadeed Khan",
+  "github": "wadeedkhan1",
+  "project": "Munshi",
+  "place": null,
+  "pr": 10
+ },
+ {
+  "id": "QLH26-011-1",
+  "name": "Nauman Arif",
+  "github": "Nauman0x",
+  "project": "Urdish Support Agent",
+  "place": null,
+  "pr": 11
+ },
+ {
+  "id": "QLH26-011-2",
+  "name": "Esha Saeed",
+  "github": "eshasaeed038",
+  "project": "Urdish Support Agent",
+  "place": null,
+  "pr": 11
+ },
+ {
+  "id": "QLH26-011-3",
+  "name": "Khadija Masood",
+  "github": "khadijamasud",
+  "project": "Urdish Support Agent",
+  "place": null,
+  "pr": 11
+ },
+ {
+  "id": "QLH26-012-1",
+  "name": "Muhammad Soman Shabbir Abbasi",
+  "github": "SomanAbbasi",
+  "project": "PK-RestoQwen3-4B",
+  "place": null,
+  "pr": 12
+ },
+ {
+  "id": "QLH26-012-2",
+  "name": "Ali Haider",
+  "github": "AliHaiderno2",
+  "project": "PK-RestoQwen3-4B",
+  "place": null,
+  "pr": 12
+ },
+ {
+  "id": "QLH26-013-1",
+  "name": "Linder Lopez",
+  "github": "Linder-debug",
+  "project": "Extractor de pendientes de notas de turno",
+  "place": null,
+  "pr": 13
+ },
+ {
+  "id": "QLH26-014-1",
+  "name": "Ammer Saeed",
+  "github": "OmgItsAmmer",
+  "project": "Harf: Pocket-sized Urdu OCR",
+  "place": 1,
+  "pr": 14
+ },
+ {
+  "id": "QLH26-014-2",
+  "name": "Mehreen",
+  "github": "meh5REeen",
+  "project": "Harf: Pocket-sized Urdu OCR",
+  "place": 1,
+  "pr": 14
+ },
+ {
+  "id": "QLH26-015-1",
+  "name": "Abu Bakar",
+  "github": "abubakarp789",
+  "project": "FormulaLM",
+  "place": null,
+  "pr": 15
+ },
+ {
+  "id": "QLH26-016-1",
+  "name": "Muhammad Faisal Zahoor",
+  "github": "faisalzahoor1",
+  "project": "Qwen3 Fake News Detector",
+  "place": null,
+  "pr": 16
+ },
+ {
+  "id": "QLH26-017-1",
+  "name": "Syeda Narjis Batool",
+  "github": "syeda-batool99",
+  "project": "Roman Urdu to Urdu Script",
+  "place": null,
+  "pr": 17
+ },
+ {
+  "id": "QLH26-018-1",
+  "name": "Muhammad Waqar",
+  "github": "Muhammad-waqar-uit",
+  "project": "Kahan Jana Hai: Karachi bus query parser",
+  "place": null,
+  "pr": 18
+ },
+ {
+  "id": "QLH26-019-1",
+  "name": "Muhammad Huzaifa",
+  "github": "Huzaifakamran",
+  "project": "Receipt to Claim",
+  "place": null,
+  "pr": 19
+ },
+ {
+  "id": "QLH26-020-1",
+  "name": "Mohib Ahmed",
+  "github": "mohibovais79",
+  "project": "tarsniff",
+  "place": null,
+  "pr": 20
+ },
+ {
+  "id": "QLH26-021-1",
+  "name": "Muhammad Mufeez",
+  "github": "mufeezhanif",
+  "project": "Daakiya: WhatsApp COD orders to courier bookings",
+  "place": null,
+  "pr": 21
+ },
+ {
+  "id": "QLH26-022-1",
+  "name": "Muhammad Abdullah",
+  "github": "Muhammad08-dot",
+  "project": "Roman Urdu WhatsApp Order Extractor",
+  "place": null,
+  "pr": 22
+ },
+ {
+  "id": "QLH26-022-2",
+  "name": "Taha Tabassum",
+  "github": "tahatabassum",
+  "project": "Roman Urdu WhatsApp Order Extractor",
+  "place": null,
+  "pr": 22
+ },
+ {
+  "id": "QLH26-023-1",
+  "name": "Hamza Amir",
+  "github": "HamzaAmir1470",
+  "project": "Qwen3-1.7B Study Assistant",
+  "place": null,
+  "pr": 23
+ },
+ {
+  "id": "QLH26-024-1",
+  "name": "Syed Osama Ali Shah",
+  "github": "Osamaali313",
+  "project": "GeneLens-Qwen",
+  "place": null,
+  "pr": 24
+ },
+ {
+  "id": "QLH26-025-1",
+  "name": "Kamran Ayaz",
+  "github": "fastwithkamran",
+  "project": "South Asia Grounded QA & Abstention (Qwen3-1.7B)",
+  "place": null,
+  "pr": 25
+ },
+ {
+  "id": "QLH26-026-1",
+  "name": "Abdullah Khan Sherwani",
+  "github": "Abdullah-Khan-Sherwani",
+  "project": "Javed",
+  "place": null,
+  "pr": 26
+ },
+ {
+  "id": "QLH26-026-2",
+  "name": "Saad Inam",
+  "github": "saadmemon1",
+  "project": "Javed",
+  "place": null,
+  "pr": 26
+ },
+ {
+  "id": "QLH26-026-3",
+  "name": "Zarmeen Rehman",
+  "github": "cybermeen",
+  "project": "Javed",
+  "place": null,
+  "pr": 26
+ },
+ {
+  "id": "QLH26-027-1",
+  "name": "Khawaja Afnan Asif",
+  "github": "KhawajaAfnan",
+  "project": "VoiceCode ASR",
+  "place": null,
+  "pr": 27
+ },
+ {
+  "id": "QLH26-027-2",
+  "name": "Mustafa Ahsan",
+  "github": "mustafaahsan10",
+  "project": "VoiceCode ASR",
+  "place": null,
+  "pr": 27
+ },
+ {
+  "id": "QLH26-028-1",
+  "name": "Faizan Amir",
+  "github": "faizanamer123",
+  "project": "ScoreGap",
+  "place": 2,
+  "pr": 28
+ },
+ {
+  "id": "QLH26-028-2",
+  "name": "Muhammad Abdullah",
+  "github": "abdullahiftikharcode",
+  "project": "ScoreGap",
+  "place": 2,
+  "pr": 28
+ },
+ {
+  "id": "QLH26-029-1",
+  "name": "Yusra Fatima",
+  "github": "Usrafatima",
+  "project": "SafeShell",
+  "place": null,
+  "pr": 29
+ },
+ {
+  "id": "QLH26-030-1",
+  "name": "Abdul Rahman Azam",
+  "github": "AbdulRahmanAzam",
+  "project": "PakAddress",
+  "place": null,
+  "pr": 30
+ },
+ {
+  "id": "QLH26-031-1",
+  "name": "Syed Khizar Rayaz",
+  "github": "syedkhizarrayaz",
+  "project": "RegMap",
+  "place": null,
+  "pr": 31
+ },
+ {
+  "id": "QLH26-032-1",
+  "name": "Mansoor Ahmad Jan",
+  "github": "MansoorAhmadJan",
+  "project": "Sentinel Lite",
+  "place": null,
+  "pr": 32
+ },
+ {
+  "id": "QLH26-033-1",
+  "name": "Firza Ali",
+  "github": "firza-malik",
+  "project": "NetGuard AI",
+  "place": null,
+  "pr": 33
+ },
+ {
+  "id": "QLH26-033-2",
+  "name": "Anisha Ali",
+  "github": "",
+  "project": "NetGuard AI",
+  "place": null,
+  "pr": 33
+ },
+ {
+  "id": "QLH26-033-3",
+  "name": "Tooba Ali",
+  "github": "ToobaAli12",
+  "project": "NetGuard AI",
+  "place": null,
+  "pr": 33
+ },
+ {
+  "id": "QLH26-034-1",
+  "name": "Ayesha Saleem",
+  "github": "aysh34",
+  "project": "Qwen3-1.7B Tool-Calling LoRA Study",
+  "place": null,
+  "pr": 34
+ },
+ {
+  "id": "QLH26-035-1",
+  "name": "Muhammad Azfar",
+  "github": "M-Azfar9",
+  "project": "Qwen3-1.7B Function Calling LoRA",
+  "place": null,
+  "pr": 35
+ },
+ {
+  "id": "QLH26-036-1",
+  "name": "Muhammad Ahmad",
+  "github": "Ahmad1845",
+  "project": "CodePilot Local",
+  "place": null,
+  "pr": 36
+ },
+ {
+  "id": "QLH26-037-1",
+  "name": "Abdullah",
+  "github": "Abdulla6h77",
+  "project": "Qwen Accountant Mini",
+  "place": null,
+  "pr": 37
+ },
+ {
+  "id": "QLH26-038-1",
+  "name": "Syed Mohtashim Ali",
+  "github": "syedmohtashimali-17",
+  "project": "ClearLedger AI",
+  "place": null,
+  "pr": 38
+ },
+ {
+  "id": "QLH26-038-2",
+  "name": "Eman Iqbal",
+  "github": "eman51-art",
+  "project": "ClearLedger AI",
+  "place": null,
+  "pr": 38
+ },
+ {
+  "id": "QLH26-039-1",
+  "name": "Maaz Bin Asif",
+  "github": "Maaz-319",
+  "project": "MotifForge",
+  "place": null,
+  "pr": 39
+ },
+ {
+  "id": "QLH26-039-2",
+  "name": "Syed Ahmad Raza",
+  "github": "Ahmad-Rzx",
+  "project": "MotifForge",
+  "place": null,
+  "pr": 39
+ },
+ {
+  "id": "QLH26-039-3",
+  "name": "Muhammad Waleed",
+  "github": "waleeedxd",
+  "project": "MotifForge",
+  "place": null,
+  "pr": 39
+ },
+ {
+  "id": "QLH26-040-1",
+  "name": "Juan Diego Enriquez Ramos",
+  "github": "jdecore",
+  "project": "Sauda Offline",
+  "place": null,
+  "pr": 40
+ },
+ {
+  "id": "QLH26-041-1",
+  "name": "Muhammad Bin Zohaib",
+  "github": "ProMBZ",
+  "project": "AI Family: n8n Workflow Repair",
+  "place": null,
+  "pr": 41
+ },
+ {
+  "id": "QLH26-041-2",
+  "name": "Abu Bakar",
+  "github": "abubakarzohaib141",
+  "project": "AI Family: n8n Workflow Repair",
+  "place": null,
+  "pr": 41
+ },
+ {
+  "id": "QLH26-041-3",
+  "name": "Syeda Hafsa",
+  "github": "syedahafsa12",
+  "project": "AI Family: n8n Workflow Repair",
+  "place": null,
+  "pr": 41
+ },
+ {
+  "id": "QLH26-042-1",
+  "name": "Ali Hassan Warsi",
+  "github": "alihassanwarsi",
+  "project": "TrustGate AI",
+  "place": null,
+  "pr": 42
+ },
+ {
+  "id": "QLH26-042-2",
+  "name": "Roshaan Ahmed Khan",
+  "github": "RoshaanK20",
+  "project": "TrustGate AI",
+  "place": null,
+  "pr": 42
+ },
+ {
+  "id": "QLH26-042-3",
+  "name": "Huzaifa Ahmed Khan",
+  "github": "Huzaifakhan020",
+  "project": "TrustGate AI",
+  "place": null,
+  "pr": 42
+ },
+ {
+  "id": "QLH26-043-1",
+  "name": "Huzaifa Ahmed",
+  "github": "huzaifaxahmed",
+  "project": "Qwen 3.5 (4B) ASD-STE100 Maintenance Assistant",
+  "place": null,
+  "pr": 43
+ },
+ {
+  "id": "QLH26-043-2",
+  "name": "Abdullah Subhan",
+  "github": "Abdullah-Subhan",
+  "project": "Qwen 3.5 (4B) ASD-STE100 Maintenance Assistant",
+  "place": null,
+  "pr": 43
+ },
+ {
+  "id": "QLH26-044-1",
+  "name": "Manahil Aamir",
+  "github": "Manahil-Aamir",
+  "project": "Pak Farming Assistant",
+  "place": null,
+  "pr": 44
+ },
+ {
+  "id": "QLH26-045-1",
+  "name": "Kinza Afzal",
+  "github": "kinza7124",
+  "project": "QuerySage",
+  "place": null,
+  "pr": 45
+ },
+ {
+  "id": "QLH26-046-1",
+  "name": "Abdullah Muhammad Jamal",
+  "github": "AbdullahMJamal",
+  "project": "KharchaTracker",
+  "place": null,
+  "pr": 46
+ },
+ {
+  "id": "QLH26-047-1",
+  "name": "Abdul Wahab",
+  "github": "AbdulWahab740",
+  "project": "AuditQwen",
+  "place": null,
+  "pr": 47
+ },
+ {
+  "id": "QLH26-048-1",
+  "name": "Habib ur Rehman",
+  "github": "habreh007",
+  "project": "Scam SMS Detector for Pakistan",
+  "place": null,
+  "pr": 48
+ },
+ {
+  "id": "QLH26-048-2",
+  "name": "Muhammad Ashar Sheraz",
+  "github": "asharr-1shera23z",
+  "project": "Scam SMS Detector for Pakistan",
+  "place": null,
+  "pr": 48
+ },
+ {
+  "id": "QLH26-048-3",
+  "name": "Shoriful Islam",
+  "github": "shoriful-mynul",
+  "project": "Scam SMS Detector for Pakistan",
+  "place": null,
+  "pr": 48
+ },
+ {
+  "id": "QLH26-049-1",
+  "name": "Ahsan Siddiqui",
+  "github": "99ahsanahmed",
+  "project": "Qwen3-ASR Roman Urdu Clinical Triage",
+  "place": null,
+  "pr": 49
+ },
+ {
+  "id": "QLH26-049-2",
+  "name": "Huzaifa Soomar",
+  "github": "",
+  "project": "Qwen3-ASR Roman Urdu Clinical Triage",
+  "place": null,
+  "pr": 49
+ },
+ {
+  "id": "QLH26-049-3",
+  "name": "Zain Dadhaboy",
+  "github": "",
+  "project": "Qwen3-ASR Roman Urdu Clinical Triage",
+  "place": null,
+  "pr": 49
+ },
+ {
+  "id": "QLH26-050-1",
+  "name": "Muhammad Bilal Nadeem",
+  "github": "bilalnadeem614",
+  "project": "Roman-Urdu and English Tool-Caller",
+  "place": null,
+  "pr": 50
+ },
+ {
+  "id": "QLH26-051-1",
+  "name": "Wasim Safdar",
+  "github": "wasimsafdar",
+  "project": "CV Credibility Analyzer",
+  "place": null,
+  "pr": 51
+ },
+ {
+  "id": "QLH26-052-1",
+  "name": "Syed Aun Raza Rizvi",
+  "github": "aunraza19",
+  "project": "DuckTalk",
+  "place": null,
+  "pr": 52
+ },
+ {
+  "id": "QLH26-052-2",
+  "name": "Anas Muqeem",
+  "github": "techieworld2",
+  "project": "DuckTalk",
+  "place": null,
+  "pr": 52
+ },
+ {
+  "id": "QLH26-053-1",
+  "name": "Luqman Ansari",
+  "github": "Luqman-Ansari",
+  "project": "Qwen Injection Guard",
+  "place": null,
+  "pr": 53
+ },
+ {
+  "id": "QLH26-053-2",
+  "name": "Hasan Hameed",
+  "github": "hasanhd555",
+  "project": "Qwen Injection Guard",
+  "place": null,
+  "pr": 53
+ },
+ {
+  "id": "QLH26-053-3",
+  "name": "Ibrahim Khalil",
+  "github": "itsIbrahimKhalil",
+  "project": "Qwen Injection Guard",
+  "place": null,
+  "pr": 53
+ },
+ {
+  "id": "QLH26-054-1",
+  "name": "Zafar Ul Islam",
+  "github": "Z-the-original",
+  "project": "Qwen-Based Physics Problem Parser",
+  "place": null,
+  "pr": 54
+ },
+ {
+  "id": "QLH26-055-1",
+  "name": "Sheharyar Malik",
+  "github": "vagabond9-9",
+  "project": "Public Legal Clinic (Awami Qanooni Clinic)",
+  "place": null,
+  "pr": 55
+ },
+ {
+  "id": "QLH26-056-1",
+  "name": "Muhammad Haris Abid",
+  "github": "harisabid200",
+  "project": "ShopNote POS Transaction Parser",
+  "place": null,
+  "pr": 56
+ },
+ {
+  "id": "QLH26-056-2",
+  "name": "Muhammad Waqas",
+  "github": "MuhammadWaqas3",
+  "project": "ShopNote POS Transaction Parser",
+  "place": null,
+  "pr": 56
+ },
+ {
+  "id": "QLH26-057-1",
+  "name": "Shakeel Ahmed",
+  "github": "shakeel143",
+  "project": "Qwen Sindhi",
+  "place": null,
+  "pr": 57
+ },
+ {
+  "id": "QLH26-057-2",
+  "name": "Tooba Ali",
+  "github": "ToobaAli12",
+  "project": "Qwen Sindhi",
+  "place": null,
+  "pr": 57
+ },
+ {
+  "id": "QLH26-058-1",
+  "name": "Javeria Javaid",
+  "github": "Javeria-Javaid",
+  "project": "Pakistan Air Quality Advisor",
+  "place": null,
+  "pr": 58
+ },
+ {
+  "id": "QLH26-059-1",
+  "name": "Ahmed Nasir",
+  "github": "justahmed06",
+  "project": "Qwen3 Purchase Request Extractor",
+  "place": null,
+  "pr": 59
+ },
+ {
+  "id": "QLH26-060-1",
+  "name": "Mehreen Adeel",
+  "github": "mehreen1919",
+  "project": "Pakistan Flood Intelligence",
+  "place": null,
+  "pr": 60
+ },
+ {
+  "id": "QLH26-060-2",
+  "name": "Azka Falak Sher",
+  "github": "this-azkafalak23",
+  "project": "Pakistan Flood Intelligence",
+  "place": null,
+  "pr": 60
+ },
+ {
+  "id": "QLH26-060-3",
+  "name": "Javeria",
+  "github": "Javeria556",
+  "project": "Pakistan Flood Intelligence",
+  "place": null,
+  "pr": 60
+ },
+ {
+  "id": "QLH26-061-1",
+  "name": "Noman Khan",
+  "github": "Nomankhan30",
+  "project": "Phone Order Corrector",
+  "place": null,
+  "pr": 61
+ },
+ {
+  "id": "QLH26-062-1",
+  "name": "Muhammad Ahmad Ali",
+  "github": "devenahmad",
+  "project": "ListingPass",
+  "place": null,
+  "pr": 62
+ },
+ {
+  "id": "QLH26-062-2",
+  "name": "Bareera Joiya",
+  "github": "Bareerajoiya",
+  "project": "ListingPass",
+  "place": null,
+  "pr": 62
+ },
+ {
+  "id": "QLH26-063-1",
+  "name": "Muhammad Mudassir",
+  "github": "10mudassir007",
+  "project": "Causal Reasoning with Qwen3 1.7B",
+  "place": null,
+  "pr": 63
+ },
+ {
+  "id": "QLH26-064-1",
+  "name": "Zara Amir",
+  "github": "zara-amir",
+  "project": "LogSentinel",
+  "place": null,
+  "pr": 64
+ }
+]
