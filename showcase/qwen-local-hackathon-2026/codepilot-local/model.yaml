@@ -1,0 +1,26 @@
+# Submission form, not a published entry. Complete it in your own entry folder.
+project_name: 'CodePilot Local'
+slug: 'codepilot-local'
+event: 'Qwen Local Hackathon 2026'
+members:
+- name: 'Muhammad Ahmad'
+  github: 'Ahmad1845'
+one_liner: 'Offline Python code reviewer fine-tuned on 4,546 AST-verified samples for strict JSON output.'
+base_model: 'Qwen2.5-Coder-1.5B-Instruct'
+training_tool: 'Unsloth'
+training_platform: 'Google Colab'
+method: 'QLoRA'
+dataset:
+  description: '4,546 AST-verified Python code review samples (Muennighoff/python-bugs, CyberNative/Code_Vulnerability_Security_DPO, Ynaiv/buggy-python-functions, and 40+ GitHub modules).'
+  size: 4546
+  link: 'https://huggingface.co/dev-ahmad/codepilot-local-1.5b'
+model_link: 'https://huggingface.co/dev-ahmad/codepilot-local-1.5b'
+quantization: 'Q4_K_M (GGUF)'
+runtime: 'Ollama'
+hardware_tested: 'RTX 30-series / Local PC'
+demo_video: 'https://lnkd.in/p/dvWT7Abz'
+repo_link: 'https://github.com/Ahmad1845/codepilot-local'
+before_after:
+  prompt: 'Review this code snippet: `import os; API_KEY = "sk-12345"; def get_data(): return os.listdir("/")`'
+  base_output: '```json\n{"findings": [{"line": 1, "issue": "Hardcoded API key"}]}\n```'
+  finetuned_output: '{"findings": [{"line": 1, "category": "security", "severity": "high", "issue": "Hardcoded API key", "fix": "Use env vars"}]}'
