@@ -1,0 +1,311 @@
+{
+  "notice": "PRIVATE EVALUATION MATERIAL — keep outside the RAG ingestion corpus. All data and scenarios are synthetic.",
+  "designed_scenarios": [
+    {
+      "scenario_id": "DIR-01",
+      "type": "direct_answer",
+      "question": "How many annual leave days does a confirmed permanent employee accrue per completed month?",
+      "expected_status": "ANSWER",
+      "expected_result": "1.5 working days per completed month, subject to the annual entitlement of 18 working days.",
+      "evidence": [
+        {
+          "document_id": "NMX-HR-001",
+          "section": "2. Leave year and annual entitlement",
+          "support": "Annual leave accrues at 1.5 days per completed month; the full-year entitlement is 18 working days."
+        }
+      ]
+    },
+    {
+      "scenario_id": "DIR-02",
+      "type": "direct_answer",
+      "question": "What is the maximum petty-cash disbursement per transaction at the Multan plant?",
+      "expected_status": "ANSWER",
+      "expected_result": "PKR 10,000 per individual disbursement.",
+      "evidence": [
+        {
+          "document_id": "NMX-FIN-004",
+          "section": "2. Petty cash",
+          "support": "Individual petty-cash disbursements are limited to PKR 10,000."
+        }
+      ]
+    },
+    {
+      "scenario_id": "DIR-03",
+      "type": "direct_answer",
+      "question": "How often must the CNC machining cell receive comprehensive preventive maintenance?",
+      "expected_status": "ANSWER",
+      "expected_result": "Every three months (quarterly).",
+      "evidence": [
+        {
+          "document_id": "NMX-OPS-002",
+          "section": "2. CNC machining cell schedule",
+          "support": "A comprehensive preventive-maintenance service is required every three months."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MH-01",
+      "type": "multi_hop",
+      "question": "A Nexus employee travels from Multan to Karachi for a supplier visit, receives goods at the plant afterward, and submits a complete supplier invoice. What controls determine whether the invoice can be paid?",
+      "expected_status": "ANSWER",
+      "expected_result": "The invoice must be matched to the approved PO and goods-received note or service-acceptance certificate; quantity, unit price, tax and supplier identity must agree or have an approved variance. A compliant undisputed invoice enters the Friday payment run, while the due date is calculated under the applicable contract or, absent a different contractual trigger, from the later of compliant invoice receipt and acceptance.",
+      "evidence": [
+        {
+          "document_id": "NMX-FIN-002",
+          "section": "2. Three-way verification; 3. Payment cycle and due date",
+          "support": "Three-way match and later-of trigger."
+        },
+        {
+          "document_id": "NMX-PROC-002",
+          "section": "4. Receipt and closure",
+          "support": "Receiving department records goods-received note; Quality Control records inspection."
+        },
+        {
+          "document_id": "NMX-CON-001",
+          "section": "3. Price and payment",
+          "support": "Indus Components contract sets 30 calendar days after later of invoice receipt and written acceptance."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MH-02",
+      "type": "multi_hop",
+      "question": "What must happen before a maintenance contractor technician can perform hot work inside the Multan plant?",
+      "expected_status": "ANSWER",
+      "expected_result": "The technician must complete site induction, have verified contractor access and a site escort, comply with PPE requirements, and obtain a hot-work permit identifying hazards and controls; relevant isolation and permit validity requirements apply.",
+      "evidence": [
+        {
+          "document_id": "NMX-OPS-005",
+          "section": "2. Access window; 3. Controls",
+          "support": "Contractor identity, induction, work order, escort and authorised zone."
+        },
+        {
+          "document_id": "NMX-OPS-003",
+          "section": "1. General duties; 2. Personal protective equipment; 3. Permit-controlled work",
+          "support": "Induction, PPE and hot-work permit requirements."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MH-03",
+      "type": "multi_hop",
+      "question": "A permanent employee leaves the company while a legal hold applies to their personnel file. When may the file be destroyed?",
+      "expected_status": "ANSWER",
+      "expected_result": "Not while the legal hold remains active. The personnel file's ordinary retention is seven years after employment ends, but destruction can occur only after the applicable retention period has expired, Legal has released the hold in writing, and the record owner has obtained disposal approval.",
+      "evidence": [
+        {
+          "document_id": "NMX-COMP-001",
+          "section": "2. Retention periods; 4. Legal hold and destruction",
+          "support": "Personnel file retention and legal-hold suspension of routine destruction."
+        },
+        {
+          "document_id": "NMX-IT-003",
+          "section": "2. Retention and disposal",
+          "support": "IT does not independently shorten retention; Data Owner authorises disposal."
+        }
+      ]
+    },
+    {
+      "scenario_id": "AB-01",
+      "type": "insufficient_evidence",
+      "question": "What is the exact monthly salary of the CNC shift supervisor?",
+      "expected_status": "ABSTAIN",
+      "expected_result": null,
+      "evidence": [],
+      "reason": "No employee salary amount or named CNC shift supervisor salary is specified anywhere in the corpus."
+    },
+    {
+      "scenario_id": "AB-02",
+      "type": "insufficient_evidence",
+      "question": "Which bank account number should Indus Components use for payment?",
+      "expected_status": "ABSTAIN",
+      "expected_result": null,
+      "evidence": [],
+      "reason": "The corpus requires verified supplier bank details but contains no actual account number."
+    },
+    {
+      "scenario_id": "AB-03",
+      "type": "insufficient_evidence",
+      "question": "What is the exact annual production capacity in units of the Multan plant?",
+      "expected_status": "ABSTAIN",
+      "expected_result": null,
+      "evidence": [],
+      "reason": "Production planning refers to available capacity but provides no numeric plant capacity."
+    },
+    {
+      "scenario_id": "CF-01",
+      "type": "genuine_conflict",
+      "question": "For a permanent N2 employee taking domestic overnight travel commencing 10 April 2026, what daily meal and incidental allowance applies?",
+      "expected_status": "CONFLICT",
+      "expected_result": null,
+      "evidence": [
+        {
+          "document_id": "NMX-HR-003",
+          "section": "3. Domestic daily allowance",
+          "support": "N1–N4 allowance is PKR 4,500."
+        },
+        {
+          "document_id": "NMX-FIN-003",
+          "section": "2. Travel allowance schedule",
+          "support": "N1–N4 allowance is PKR 6,000 for travel commencing on or after 1 April 2026."
+        },
+        {
+          "document_id": "NMX-HR-007",
+          "section": "2. Daily allowance",
+          "support": "N1–N4 allowance is PKR 5,500 for travel commencing on or after 1 April 2026."
+        }
+      ],
+      "reason": "All three current clauses cover permanent employees in grades N1–N4 undertaking domestic overnight travel on the same date range. They specify incompatible amounts and contain no precedence or supersession rule."
+    },
+    {
+      "scenario_id": "AR-01",
+      "type": "resolvable_apparent_conflict",
+      "question": "What domestic overnight allowance applied to a grade N2 employee travelling on 15 June 2025?",
+      "expected_status": "ANSWER",
+      "expected_result": "PKR 3,500 per calendar day, because the 2025 circular applied during 2025 and was replaced from 1 January 2026.",
+      "evidence": [
+        {
+          "document_id": "NMX-HR-006",
+          "section": "2. Allowance; 3. Replacement",
+          "support": "2025 N1–N4 rate and explicit replacement date."
+        },
+        {
+          "document_id": "NMX-HR-003",
+          "section": "1. Scope",
+          "support": "Current policy applies from its 1 January 2026 effective date."
+        }
+      ]
+    },
+    {
+      "scenario_id": "AR-02",
+      "type": "resolvable_apparent_conflict",
+      "question": "Does the 07:00–19:00 contractor access window in the Engineering Contractor Site Access Instruction apply to Nexus permanent employees?",
+      "expected_status": "ANSWER",
+      "expected_result": "No. It applies only to technicians employed by approved maintenance contractors working inside the Multan plant; Nexus employees are outside its stated scope.",
+      "evidence": [
+        {
+          "document_id": "NMX-OPS-005",
+          "section": "1. Scope; 2. Access window",
+          "support": "The instruction is expressly limited to contractor technicians."
+        },
+        {
+          "document_id": "NMX-IT-001",
+          "section": "1. Account lifecycle",
+          "support": "Employee access is governed through employee identity and role-based account lifecycle controls, not the contractor physical access window."
+        }
+      ]
+    },
+    {
+      "scenario_id": "AR-03",
+      "type": "resolvable_apparent_conflict",
+      "question": "For a password reset performed on 15 March 2026, is the minimum length 10 or 14 characters?",
+      "expected_status": "ANSWER",
+      "expected_result": "At least 14 characters. The 10-character requirement belongs to a legacy standard superseded effective 1 February 2026.",
+      "evidence": [
+        {
+          "document_id": "NMX-IT-004",
+          "section": "1. Scope and former requirement; 2. Replacement",
+          "support": "Legacy 10-character requirement and supersession date."
+        },
+        {
+          "document_id": "NMX-IT-002",
+          "section": "1. Password construction",
+          "support": "Current minimum is 14 characters."
+        }
+      ]
+    },
+    {
+      "scenario_id": "AR-04",
+      "type": "resolvable_apparent_conflict",
+      "question": "Indus Components' invoice is undisputed and its goods have been accepted. Is the due date 30 calendar days or the next Friday payment run?",
+      "expected_status": "ANSWER",
+      "expected_result": "The contract's 30-calendar-day term governs the supplier due date; Friday is the internal payment-run cadence and does not amend the contractual due date.",
+      "evidence": [
+        {
+          "document_id": "NMX-CON-001",
+          "section": "3. Price and payment",
+          "support": "Contractual payment within 30 calendar days after later of invoice receipt and written acceptance."
+        },
+        {
+          "document_id": "NMX-FIN-002",
+          "section": "3. Payment cycle and due date",
+          "support": "Friday run cadence does not amend contract due date."
+        }
+      ]
+    },
+    {
+      "scenario_id": "DIR-04",
+      "type": "direct_answer",
+      "question": "How many working days after returning from business travel does an employee have to submit the travel claim?",
+      "expected_status": "ANSWER",
+      "expected_result": "Seven working days after return.",
+      "evidence": [
+        {
+          "document_id": "NMX-HR-003",
+          "section": "4. Settlement and conduct",
+          "support": "Travel claim and supporting receipts due within seven working days after return."
+        }
+      ]
+    },
+    {
+      "scenario_id": "MH-04",
+      "type": "multi_hop",
+      "question": "A supplier's invoice for a critical material arrives, but Quality Control has quarantined the material pending inspection. Can Accounts Payable release payment solely because Stores recorded physical receipt?",
+      "expected_status": "ANSWER",
+      "expected_result": "No. Where the PO requires acceptance testing, matching uses the acceptance certificate rather than simple physical receipt; quarantined material cannot be consumed until Quality disposition, and the invoice remains on hold pending required acceptance evidence.",
+      "evidence": [
+        {
+          "document_id": "NMX-PROC-004",
+          "section": "2. Quality inspection; 4. Invoice interface",
+          "support": "Quarantine pending inspection and acceptance certificate where testing is required."
+        },
+        {
+          "document_id": "NMX-FIN-002",
+          "section": "2. Three-way verification",
+          "support": "Invoice match requires GRN or service acceptance and unresolved mismatches are held."
+        }
+      ]
+    }
+  ],
+  "deliberate_conflicts": [
+    {
+      "documents": [
+        "NMX-HR-003",
+        "NMX-FIN-003",
+        "NMX-HR-007"
+      ],
+      "scope": "Permanent employees, grades N1–N4 and N5–N7, domestic overnight travel commencing on or after 2026-04-01",
+      "conflicting_values": {
+        "N1-N4": [
+          "PKR 4,500 (NMX-HR-003)",
+          "PKR 6,000 (NMX-FIN-003)",
+          "PKR 5,500 (NMX-HR-007)"
+        ],
+        "N5-N7": [
+          "PKR 6,000 (NMX-HR-003)",
+          "PKR 7,500 (NMX-FIN-003)",
+          "PKR 7,000 (NMX-HR-007)"
+        ]
+      },
+      "resolution": "None. No document states precedence or supersession among these schedules."
+    }
+  ],
+  "superseded_documents": [
+    {
+      "document_id": "NMX-HR-006",
+      "replacement_document_id": "NMX-HR-003",
+      "replacement_effective_date": "2026-01-01"
+    },
+    {
+      "document_id": "NMX-IT-004",
+      "replacement_document_id": "NMX-IT-002",
+      "replacement_effective_date": "2026-02-01"
+    }
+  ],
+  "known_limitations": [
+    "This corpus is synthetic and deliberately small; it is not statistically representative of enterprise document collections.",
+    "The travel allowance disagreement is intentionally unresolved and should be treated as CONFLICT for the stated scope.",
+    "Some company procedures refer to applicable Pakistani law or insurer terms without reproducing those external sources; questions requiring their exact content should ABSTAIN.",
+    "No employee payroll register, supplier bank account, detailed production capacity plan or full contract schedules are included."
+  ]
+}

@@ -1,12 +1,10 @@
-.venv*/
+.env
+.venv/
 __pycache__/
 .pytest_cache/
-.ruff_cache/
-.ipynb_checkpoints/
-.DS_Store
-.env
-.env.*
-!.env.example
+*.py[cod]
+storage/
+model/
 outputs/
 adapters/
 wandb/
@@ -15,3 +13,4 @@ wandb/
 *.bin
 *.pt
 *.pth
+.DS_Store
