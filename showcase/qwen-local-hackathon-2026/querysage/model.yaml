@@ -1,0 +1,46 @@
+project_name: QuerySage
+slug: querysage
+event: qwen-local-hackathon-2026
+members:
+- name: Kinza Afzal
+  github: kinza7124
+one_liner: Qwen3-0.6B fine-tune that finds MySQL bugs, writes the smallest fix and tests it locally.
+base_model: Qwen/Qwen3-0.6B
+training_tool: unsloth
+training_platform: colab
+method: lora
+dataset:
+  description: >-
+    Execution-verified MySQL 8 debugging pairs. Working queries from
+    gretelai/synthetic_text_to_sql (Apache-2.0) and b-mc2/sql-create-context
+    (CC-BY-4.0, from WikiSQL and Spider) get one injected bug from 23 MySQL
+    error types plus a no-error class. Each broken query was run on a real
+    MySQL 8 server and kept only if MySQL raised the expected error code.
+    Test data is held out (Gretel by domain, Spider/WikiSQL by schema):
+    7,940 train, 447 validation, 736 test, plus 55
+    hand-written real-world bugs on the MySQL Sakila database (test_real).
+  size: 7940
+  link: https://github.com/kinza7124/querysage/tree/main/dataset/querysage-mysql-debug
+model_link: https://huggingface.co/Kinzaaa/QuerySage-Qwen3-0.6B-GGUF
+quantization: GGUF Q8_0 (default, 639 MB) and Q4_K_M (397 MB)
+runtime: llama.cpp
+hardware_tested: >-
+  Intel Core 11th-gen laptop CPU, no GPU, via llama-cpp-python 0.3.x.
+  Median 4.4 s per diagnosis with Q8_0 and 3.1 s with Q4_K_M.
+  Trained on a free Google Colab Tesla T4 in 36 minutes (3.2 GB peak VRAM).
+demo_video: https://github.com/kinza7124/querysage/releases/download/v1.0/querysage-launch.mp4
+repo_link: https://github.com/kinza7124/querysage
+before_after:
+  prompt: |-
+    ### Schema
+    CREATE TABLE rental (rental_id INT PRIMARY KEY, rental_date DATETIME, inventory_id MEDIUMINT UNSIGNED, customer_id SMALLINT UNSIGNED, return_date DATETIME, staff_id TINYINT UNSIGNED, last_update TIMESTAMP);
+
+    ### Query
+    SELECT customer_id, COUNT(*) AS rentals FROM rental WHERE COUNT(*) > 40 GROUP BY customer_id;
+
+    ### Error
+    ERROR 1111 (HY000): Invalid use of group function
+  base_output: |-
+    {"error_type": "invalid_group_function", "cause": "The query attempts to use a group function (COUNT(*)) on a column that is not a group column, which is invalid in MySQL.", "fixed_query": "SELECT customer_id, COUNT(*) AS rentals FROM rental WHERE COUNT(*) > 40 GROUP BY customer_id;", "explanation": "The query is incorrect because the COUNT(*) function is not a valid group function in MySQL. The correct approach is to use a subquery or a derived table to count the number of rentals per customer."}
+  finetuned_output: |-
+    {"error_type": "aggregate_in_where", "cause": "An aggregate function is used in WHERE (`COUNT(*) > 40`). WHERE filters rows before grouping, so aggregates are not allowed there.", "fixed_query": "SELECT customer_id, COUNT(*) AS rentals FROM rental GROUP BY customer_id HAVING COUNT(*) > 40;", "explanation": "Moved the aggregate condition `COUNT(*) > 40` from WHERE into a HAVING clause after GROUP BY."}
