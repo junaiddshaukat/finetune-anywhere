@@ -1,0 +1,29 @@
+project_name: Scam SMS Detector for Pakistan
+slug: scam-sms-detector
+event: qwen-local-hackathon-2026
+members:
+- name: Habib ur Rehman
+  github: habreh007
+- name: Muhammad Ashar Sheraz
+  github: asharr-1shera23z
+- name: Shoriful Islam
+  github: shoriful-mynul
+one_liner: Offline Qwen3-0.6B that flags Pakistani scam SMS as scam, suspicious or safe with a reason
+base_model: Qwen/Qwen3-0.6B
+training_tool: unsloth
+training_platform: colab
+method: lora
+dataset:
+  description: 725 synthetic Roman Urdu/English SMS from Qwen teachers, plus 100 AI-assisted test SMS (human review pending)
+  size: 725
+  link: https://huggingface.co/datasets/freakingjerry/scam-sms-pk
+model_link: https://huggingface.co/freakingjerry/scam-sms-detector-qwen3-0.6b-gguf
+quantization: Q4_K_M GGUF
+runtime: ollama
+hardware_tested: Intel Core i5-1135G7 (11th gen), 16 GB RAM, CPU only, offline
+demo_video: https://lnkd.in/p/dg4_HcfY
+repo_link: https://github.com/asharr-1shera23z/scam-sms-detector
+before_after:
+  prompt: 'Your OTP for HBL login is [OTP]. Do not share it with anyone, including bank staff.'
+  base_output: "{\n  \"label\": \"scam\",\n  \"type\": \"suspicious\",\n  \"reason\": \"Clearly trying to steal your personal information, codes, or money. The message appears to be a scam with a suspicious sender and offers to get money.\"\n}"
+  finetuned_output: '{"label": "safe", "type": "bank OTP", "reason": "A bank OTP is a code that only you can use to log in."}'
