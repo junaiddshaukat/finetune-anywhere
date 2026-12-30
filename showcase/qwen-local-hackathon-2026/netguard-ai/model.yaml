@@ -1,0 +1,281 @@
+
+# ============================================================
+# NetGuard AI - Qwen Local Hackathon 2026
+# Intelligent Network Threat Detection & SOC Analytics
+# ============================================================
+
+# 1. HACKATHON SUBMISSION INFORMATION
+
+project_name: "NetGuard AI"
+slug: "netguard-ai"
+repo_link: "https://github.com/firza-malik/NetGuardAI"
+event: "qwen-local-hackathon-2026"
+
+members:
+  - name: "Firza Ali"
+    github: "firza-malik"
+  - name :"Tooba Ali"
+  - name : "Anisha Ali"
+     
+
+one_liner: >
+  An AI-powered Security Operations Center dashboard for
+  network intrusion detection, anomaly analysis, ensemble
+  machine learning, and locally running Qwen security
+  explanations through Ollama.
+
+# 2. QWEN MODEL AND LOCAL RUNTIME
+
+base_model: "Qwen2.5-3B-Instruct"
+training_tool: "none"
+training_platform: "none"
+method: "none"
+runtime: "Ollama"
+# Fill with actual tested hardware before submission
+hardware_tested: ""
+
+# Add public demo video URL after publishing
+demo_video: ""
+
+# Add your NetGuard AI GitHub repository URL
+repo_link: ""
+
+# No fine-tuned model is being submitted
+model_link: ""
+quantization: ""
+
+# 3. PROJECT INFORMATION
+
+project:
+  name: "NetGuard AI"
+  version: "1.0.0"
+  category: "Cybersecurity / Network Intrusion Detection"
+  task: "Network Threat Detection and SOC Analytics"
+  environment: "Development"
+
+  description: >
+    An experimental AI-powered network intrusion detection
+    and SOC analytics platform combining machine learning,
+    anomaly detection, ensemble-based threat classification,
+    and Qwen-powered security explanations.
+
+# 4. DATA CONFIGURATION
+
+data:
+  dataset_name: "CIC-IDS2017"
+  data_directory: "data/"
+  train_directory: "data/train/"
+  test_directory: "data/test/"
+
+  target_column: "Label"
+
+  test_size: 0.20
+  validation_size: 0.15
+
+  random_state: 42
+  shuffle: true
+  stratify: true
+
+  preprocessing:
+    handle_missing_values: true
+    handle_infinite_values: true
+    remove_duplicates: true
+    scaling: "StandardScaler"
+    feature_selection: true
+
+# 5. RANDOM FOREST CLASSIFIER
+
+random_forest:
+  enabled: true
+  model_type: "RandomForestClassifier"
+
+  parameters:
+    n_estimators: 200
+    max_depth: null
+    min_samples_split: 2
+    min_samples_leaf: 1
+    max_features: "sqrt"
+    class_weight: "balanced"
+    random_state: 42
+    n_jobs: -1
+
+  output:
+    prediction: true
+    probability: true
+
+# 6. DENOISING AUTOENCODER
+
+denoising_autoencoder:
+  enabled: true
+  model_type: "DenoisingAutoencoder"
+  framework: "pytorch"
+
+  architecture:
+    encoder_layers: [128, 64, 32]
+    latent_dimension: 16
+    decoder_layers: [32, 64, 128]
+    activation: "ReLU"
+    output_activation: "Sigmoid"
+    dropout: 0.2
+
+  training:
+    epochs: 50
+    batch_size: 128
+    learning_rate: 0.001
+    optimizer: "Adam"
+    loss_function: "MSELoss"
+    noise_factor: 0.10
+    early_stopping: true
+    patience: 5
+
+  detection:
+    method: "reconstruction_error"
+    threshold_strategy: "validation_percentile"
+    threshold_percentile: 95
+
+# 7. ISOLATION FOREST
+
+isolation_forest:
+  enabled: true
+  model_type: "IsolationForest"
+
+  parameters:
+    n_estimators: 200
+    contamination: "auto"
+    max_samples: "auto"
+    random_state: 42
+    n_jobs: -1
+
+  detection:
+    anomaly_label: -1
+    normal_label: 1
+
+# 8. ENSEMBLE FUSION
+
+ensemble:
+  enabled: true
+  strategy: "weighted_voting"
+
+  models:
+    random_forest:
+      weight: 0.50
+
+    denoising_autoencoder:
+      weight: 0.25
+
+    isolation_forest:
+      weight: 0.25
+
+  decision:
+    threshold: 0.50
+
+    output_labels:
+      normal: "BENIGN"
+      suspicious: "SUSPICIOUS"
+      malicious: "ATTACK"
+
+  confidence:
+    enabled: true
+    minimum_confidence: 0.60
+
+# 9. QWEN SECURITY EXPLANATION
+
+qwen:
+  enabled: true
+  model_name: "qwen2.5:1.5b"
+  model_family: "Qwen2.5"
+  runtime: "Ollama"
+
+  task: "Security Threat Explanation"
+
+  fine_tuning:
+    enabled: false
+    method: "none"
+
+  generation:
+    max_new_tokens: 256
+    temperature: 0.3
+    top_p: 0.9
+
+  explanation:
+    include_attack_type: true
+    include_risk_level: true
+    include_evidence: true
+    include_recommended_action: true
+
+# 10. MODEL EVALUATION
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - confusion_matrix
+    - roc_auc
+
+  validation:
+    unseen_data_testing: true
+    cross_validation: false
+    leakage_check: true
+    class_distribution_check: true
+
+  reporting:
+    save_metrics: true
+    save_confusion_matrix: true
+    output_directory: "reports/"
+
+# 11. LIVE NETWORK MONITORING
+
+network_monitoring:
+  enabled: true
+  capture_tool: "Scapy"
+
+  flow_monitor:
+    enabled: true
+    refresh_interval_seconds: 3
+    flow_timeout_seconds: 60
+
+  packet_capture:
+    enabled: true
+    interface: null
+    packet_limit: 0
+
+  security_logs:
+    enabled: true
+    output_directory: "logs/"
+    log_level: "INFO"
+
+  response:
+    automatic_ip_blocking: false
+    human_approval_required: true
+
+# 12. MODEL STORAGE
+
+artifacts:
+  directory: "models/"
+
+  random_forest: "models/random_forest.pkl"
+  denoising_autoencoder: "models/dae.pth"
+  isolation_forest: "models/isolation_forest.pkl"
+  qwen_model: "Ollama local model"
+
+  save_models: true
+  load_existing_models: true
+
+# 13. STREAMLIT SOC DASHBOARD
+
+dashboard:
+  framework: "streamlit"
+  page_title: "NetGuard AI | SOC Dashboard"
+  theme: "dark"
+  refresh_interval_seconds: 3
+
+  features:
+    live_traffic: true
+    threat_detection: true
+    attack_analytics: true
+    qwen_explanations: true
+    security_logs: true
+    ensemble_detection: true
+    anomaly_detection: true
