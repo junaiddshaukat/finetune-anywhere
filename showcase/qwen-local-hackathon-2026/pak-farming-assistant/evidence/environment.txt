@@ -1,0 +1,35 @@
+== macOS
+ProductName:		macOS
+ProductVersion:		26.6
+BuildVersion:		25G72
+== hardware
+      Model Name: MacBook Pro
+      Chip: Apple M5
+      Memory: 24 GB
+== python
+Python 3.11.18
+== packages
+mlx               0.32.4
+mlx-lm            0.32.2
+transformers      5.23.0
+== base model
+Qwen/Qwen3-1.7B
+== lora settings
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.0
+seed: 42
+steps_per_eval: 25
+steps_per_report: 5
+save_every: 25
+val_batches: 4
+== dataset hashes
+375ae4aac7be01b40467d1051c7422840f518c0b388dfdf056916f28095446e7  recipes/pak-farming-assistant/data/eval.jsonl
+a07181b7b1b2baa22bb527ed399de007e382042d4aea5ab4f7841bbde1decce9  recipes/pak-farming-assistant/data/train.jsonl
+eea0e83517b6c4964f0fb3de6c12f6262091532bb879d8b54d4798ded8ada016  recipes/pak-farming-assistant/data/valid.jsonl
+== base model revision (Hugging Face cache snapshot)
+70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+== 800-iteration run: checkpoint times (iter 25 and iter 800)
+2026-11-27 09:00:04  0000025
+2026-11-27 09:02:03  0000800
