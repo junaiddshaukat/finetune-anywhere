@@ -1,0 +1,27 @@
+project_name: 'Qwen Sindhi'
+slug: 'qwen-sindhi'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Shakeel Ahmed'
+  github: 'shakeel143'
+- name: 'Tooba Ali'
+  github: 'ToobaAli12'
+one_liner: 'QLoRA fine-tuned Qwen3-1.7B (Q4_K_M GGUF) for offline Roman Sindhi to Perso-Arabic Sindhi transliteration on CPU-only laptops.'
+base_model: 'Qwen/Qwen3-1.7B'
+training_tool: 'unsloth'
+training_platform: 'kaggle'
+method: 'qlora'
+dataset:
+  description: 'Stratified Roman Sindhi to Perso-Arabic Sindhi parallel pairs sampled from sindhi-parallel-scripts (2,000 train, 100 valid, 100 unseen eval).'
+  size: 2000
+  link: 'https://huggingface.co/datasets/fahadqazi/sindhi-parallel-scripts'
+model_link: 'https://huggingface.co/shakeel143/qwen3-1.7b-sindhi-transliteration'
+quantization: 'Q4_K_M'
+runtime: 'ollama'
+hardware_tested: 'Windows laptop, Intel Core i5 (CPU-only), 8 GB RAM'
+demo_video: 'https://lnkd.in/p/dTdm_sYM'
+repo_link: 'https://huggingface.co/shakeel143/qwen3-1.7b-sindhi-transliteration/tree/main'
+before_after:
+  prompt: 'chaari sat buree buree chah hik pinakod waare ilaaiqe men ko b ee es aaee see markaz cho kon aahe'
+  base_output: 'چااري سات بورې بورې شاه هيك پنکود واارې ايلاىق مين كو ب ee اس اس اس مين كون آهې see ماركاز شو كون آهې'
+  finetuned_output: 'چار ست ٻڙي ٻڙي ڇھ هِڪ پنڪوڊ واري علائقا ۾ ڪو به ئي ايس آئي سي مرڪز ڇو ڪون آھي'
