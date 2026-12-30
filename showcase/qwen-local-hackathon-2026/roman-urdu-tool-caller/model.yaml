@@ -1,0 +1,28 @@
+project_name: Roman-Urdu and English Tool-Caller
+slug: roman-urdu-tool-caller
+event: qwen-local-hackathon-2026
+members:
+- name: Muhammad Bilal Nadeem
+  github: bilalnadeem614
+one_liner: Qwen3-1.7B turns Roman-Urdu and English commands into JSON tool calls, offline on a CPU.
+base_model: Qwen/Qwen3-1.7B (revision FILL-IN from run.json loaded_base_revision), quantized to 4-bit at load
+training_tool: Unsloth with TRL SFTTrainer
+training_platform: Google Colab, free T4 GPU
+method: QLoRA, rank 16, alpha 32, learning rate 2e-4, 3 epochs, non-thinking chat template
+dataset:
+  description: Commands rendered by code from command templates, contact names and note, reminder and message texts that I wrote by hand. The time, day and device vocabulary tables and the generator and scoring scripts came from a kit written with AI assistance (Claude). Labels are computed by the same code. A separate eval set of 40 commands was written by hand and checked for overlap with training data. No private data.
+  size: 600
+  link: ''
+model_link: 'https://huggingface.co/FILL-IN-YOUR-HF-REPO'
+quantization: Q4_K_M GGUF
+runtime: Ollama on Linux (CPU only)
+hardware_tested: Intel Core i5 8th generation, 16 GB RAM, no GPU, Fedora Linux. Mean 2.2 seconds per command.
+demo_video: 'https://FILL-IN-YOUR-VIDEO-LINK'
+repo_link: 'https://github.com/bilalnadeem614/FILL-IN-YOUR-KIT-REPO'
+before_after:
+  prompt: bhai pankha to chala do
+  base_output: |-
+    ```json
+    {}
+    ```
+  finetuned_output: '{"calls":[{"tool":"toggle_device","args":{"device":"fan","state":"on"}}]}'
