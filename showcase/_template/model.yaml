@@ -1,33 +1,60 @@
-# Submission form, not a published entry. Complete it in your own entry folder.
-#
-# You only need to do one of: fine-tune, quantize, or run a Qwen model locally.
-# Did not fine-tune? Set training_tool, training_platform and method to none,
-# and leave model_link, quantization and before_after empty if they do not apply.
-# Fine-tuned? model_link and a real before_after are required.
-project_name: ''
-slug: ''
-event: ''
+project_name: 'Qwen 3.5 (4B) ASD-STE100 Maintenance Assistant'
+slug: 'zero-ambiguity'
+event: 'qwen-local-hackathon-2026'
 members:
-- name: ''
-  github: ''
-one_liner: ''
-base_model: ''
-training_tool: none
-training_platform: none
-method: none
+- name: 'Huzaifa Ahmed'
+  github: 'https://github.com/huzaifaxahmed'
+- name: 'Abdullah Subhan'
+  github: 'https://github.com/Abdullah-Subhan'
+one_liner: 'Offline aerospace and industrial maintenance assistant fine-tuned on Qwen 3.5 4B to enforce ASD-STE100 Issue 9 Simplified Technical English.'
+base_model: 'unsloth/Qwen3.5-4B'
+training_tool: 'Unsloth'
+training_platform: 'Google Colab'
+method: 'qlora'
 dataset:
-  description: ''
-  size: 0
-  link: ''
-model_link: ''
-quantization: ''
-runtime: ''
-hardware_tested: ''
-# Hackathon entries: link your public LinkedIn or X demo post that tags
-# M Junaid and Qwen Pakistan and uses #QwenLocalHackathon.
-demo_video: ''
-repo_link: ''
+  description: 'Synthetic ASD-STE100 Issue 9 technical Q&A dataset spanning 8 engineering domains and 4 question types (Procedures, Troubleshooting, Explanations, Safety Controls), programmatically validated against banned vocabulary, contractions, and 20/25-word sentence limits.'
+  size: '~800'
+  link: 'https://github.com/huzaifaxahmed/qwen3.5-4b-ste100'
+model_link: 'https://huggingface.co/huzaifaxahmed/qwen3.5-4b-ste100-gguf'
+quantization: 'Q4_K_M'
+runtime: 'Ollama'
+hardware_tested: 'Apple MacBook Air M4 (16 GB RAM)'
+demo_video: 'https://lnkd.in/p/dcf_sJiS'
+repo_link: 'https://github.com/huzaifaxahmed/qwen3.5-4b-ste100'
 before_after:
-  prompt: ''
-  base_output: ''
-  finetuned_output: ''
+  prompt: What is joint backlash in a robot?
+  base_output: '**Joint Backlash**
+
+
+    **Definition:**
+
+    Joint backlash is the angular play or lost motion in a joint that occurs when
+    the direction of rotation is reversed. It is the difference between the position
+    of the joint when the drive motor is moving in one direction and the position
+    of the joint when the drive motor is moving in the opposite direction.
+
+
+    **Explanation:**
+
+    Backlash is caused by the clearance (gap) between mating parts in the joint assembly,
+    such as gears, bearings, or couplings. When the joint rotates in one direction,
+    the load is carried by the teeth or components on one side of the gap. When the
+    direction of rotation is reversed, the load must first overcome this gap before
+    the joint begins to move in the new direction. This results in a delay or "slip"
+    in the joint''s response to the motor''s input.
+
+
+    **Impact on Robotics:**
+
+    In robotic systems, joint backlash can lead to inaccuracies in positioning and
+    trajectory following. It may cause the robot to overshoot or undershoot the target
+    position, particularly during rapid reversals of motion. This can degrade the
+    precision and repeatability of the robot''s operations.
+
+
+    **Reference:**
+
+    ASD-STE100, Section 1.1'
+  finetuned_output: Joint backlash is movement between the joint parts when the load
+    changes direction. It can cause a delay in the robot response and reduce positioning
+    accuracy. The manufacturer can specify the acceptable backlash value.
