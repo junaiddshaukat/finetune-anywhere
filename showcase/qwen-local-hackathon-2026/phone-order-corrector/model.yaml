@@ -1,0 +1,73 @@
+project_name: Phone Order Corrector
+slug: phone-order-corrector
+event: qwen-local-hackathon-2026
+
+members:
+  - name: Noman Khan
+    github: Nomankhan30
+
+one_liner: "Corrects noisy takeaway phone-order transcripts into structured JSON using a fine-tuned Qwen3-1.7B model."
+
+base_model: Qwen/Qwen3-1.7B
+
+training_tool: unsloth
+training_platform: colab
+method: qlora
+
+dataset:
+  description: >-
+    320 synthetic training orders and 40 validation orders across four menus,
+    with transcript errors simulated using a hand-written confusion table,
+    dropped plurals, and filler words. Evaluated separately on 50 synthetic
+    held-out text orders, 200 larger synthetic held-out text orders, and
+    150 TTS-generated orders passed through simulated 8 kHz phone-quality
+    audio and Whisper base.en transcription. The 150-order evaluation is
+    synthetic speech/ASR testing, not real customer-call data.
+  size: 320
+  link: https://github.com/Nomankhan30/phone-order-corrector
+
+model_link: https://huggingface.co/nomkhan/qwen3-1.7b-order-corrector
+
+quantization: Q4_K_M
+runtime: llama.cpp
+
+hardware_tested: >-
+  Training and GGUF inference tested on Google Colab NVIDIA Tesla T4
+  (approximately 15 GB VRAM). llama.cpp inference used GPU offloading.
+  Personal-computer inference and Ollama were not tested.
+
+demo_video: (https://www.loom.com/share/dfcd2f394830432fadce91140f67c8b9)
+repo_link: https://github.com/Nomankhan30/phone-order-corrector
+
+before_after:
+  prompt: |-
+    MENU: cheeseburger; double cheeseburger; chicken burger; veggie burger; onion rings; sweet potato fries; milkshake; loaded fries; hot dog; apple pie
+    TRANSCRIPT: yeah 4 milkshake, 2 loaded frie and four hot dog, deliver to 9 station rode
+
+  base_output: |-
+    [
+      {
+        "qty": "4",
+        "item": "milkshake",
+        "note": "",
+        "type": "delivery",
+        "address": "9 station rode"
+      },
+      {
+        "qty": "2",
+        "item": "loaded fries",
+        "note": "",
+        "type": "delivery",
+        "address": "9 station rode"
+      },
+      {
+        "qty": "4",
+        "item": "hot dog",
+        "note": "",
+        "type": "delivery",
+        "address": "9 station rode"
+      }
+    ]
+
+  finetuned_output: |-
+    {"items": [{"qty": 4, "item": "milkshake", "note": null}, {"qty": 2, "item": "loaded fries", "note": null}, {"qty": 4, "item": "hot dog", "note": null}], "type": "delivery", "address": "9 Station Road"}
