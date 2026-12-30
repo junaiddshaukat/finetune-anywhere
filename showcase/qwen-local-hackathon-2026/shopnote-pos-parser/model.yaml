@@ -1,0 +1,58 @@
+project_name: "ShopNote POS Transaction Parser"
+slug: "shopnote-pos-parser"
+event: "qwen-local-hackathon-2026"
+members:
+  - name: "Haris Abid"
+    github: "harisabid200"
+  - name: "Muhammad Waqas"
+    github: "MuhammadWaqas3"
+one_liner: "Fine-tuned Qwen turns English, Urdu, and Roman Urdu shop notes into POS transaction JSON."
+base_model: "Qwen/Qwen3-1.7B"
+training_tool: "other"
+training_platform: "colab"
+method: "qlora"
+dataset:
+  description: "Synthetic English, Urdu-script, and Roman Urdu shop and wholesale notes with JSON labels. No real business records were used. After duplicate-prompt removal: 819 train, 99 validation, and 101 held-out examples. The raw v2 train CSV had 869 rows."
+  size: 1019
+  link: "https://www.kaggle.com/datasets/harisabid200/new-dataset-qwen"
+model_link: "https://huggingface.co/harisabid200/shopnote-pos-transaction-parser"
+quantization: "4-bit NF4 QLoRA during Colab training and T4 inference; Windows CPU script loads float32."
+runtime: "transformers"
+hardware_tested: "Google Colab Tesla T4; training peak allocated GPU memory 3.21 GiB; training time 2358.9 seconds."
+demo_video: "https://lnkd.in/p/dCgPpkbx"
+repo_link: "https://www.kaggle.com/code/harisabid200/qwen-pakistan-pos-transaction-finetuning"
+before_after:
+  prompt: "100 piece charma lace mix colours"
+  base_output: |-
+    {
+     "transaction_type": "stock_receipt",
+     "items": [
+      {
+       "product_name": "Charma Lace Mix Colors",
+       "sku": null,
+       "quantity": 100,
+       "unit": "piece",
+       "variant": null,
+       "packaging_name": null,
+       "pack_size": null,
+       "pack_unit": null,
+       "quoted_rate_pkr": null,
+       "rate_basis_unit": null,
+       "rate_type": null,
+       "line_total_pkr": null
+      }
+     ],
+     "total_pkr": null,
+     "payment_method": null,
+     "settlement_status": "unknown",
+     "amount_paid_pkr": null,
+     "outstanding_balance_pkr": null,
+     "credit_terms": null,
+     "counterparty": null,
+     "counterparty_id": null,
+     "counterparty_role": null,
+     "transaction_date": null,
+     "credit_due_date": null,
+     "notes": "100 piece charma lace mix colours",
+     [captured output ended here; incomplete JSON]
+  finetuned_output: '{"transaction_type":"unknown","items":[{"product_name":"Charma Lace Mix","sku":null,"quantity":100,"unit":"piece","variant":null,"packaging_name":null,"pack_size":null,"pack_unit":null,"quoted_rate_pkr":null,"rate_basis_unit":null,"rate_type":null,"line_total_pkr":null}],"total_pkr":null,"payment_method":null,"settlement_status":"unknown","amount_paid_pkr":null,"outstanding_balance_pkr":null,"credit_terms":null,"counterparty":null,"counterparty_id":null,"counterparty_role":"unknown","transaction_date":null,"notes":null,"credit_due_date":null,"needs_confirmation":false,"clarification_questions":[]}'
