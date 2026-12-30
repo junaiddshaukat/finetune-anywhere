@@ -1,0 +1,25 @@
+project_name: 'Qwen3-ASR Roman Urdu Clinical Triage (Pakistan LHW)'
+slug: 'lhw-roman-urdu-triage'
+event: 'qwen-local-hackathon-2026'
+members:
+- name: 'Ahsan Ahmed Siddiqui'
+  github: '99ahsanahmed'
+one_liner: 'Fine-tuned Qwen3-ASR-1.7B for Pakistani Roman Urdu speech paired with Qwen2.5-3B offline MNCH clinical triage for Lady Health Workers.'
+base_model: 'Qwen/Qwen3-ASR-1.7B'
+training_tool: 'peft'
+training_platform: 'Google Colab'
+method: 'lora'
+dataset:
+  description: 'Romanized google/fleurs (ur_pk) combined with domain-specific Lady Health Worker (LHW) maternal and pediatric clinical voice recordings.'
+  size: 230
+  link: 'https://huggingface.co/datasets/google/fleurs'
+model_link: 'https://huggingface.co/ahsanSiddiqui/qwen3-asr-1.7b-roman-urdu-lhw'
+quantization: 'fp16'
+runtime: 'transformers / qwen-asr / Gradio'
+hardware_tested: 'NVIDIA T4 GPU (Google Colab)'
+demo_video: 'https://lnkd.in/p/dsxervim'
+repo_link: 'https://github.com/99ahsanahmed/finetune-anywhere'
+before_after:
+  prompt: 'Audio: "Delivery ko teen din hue hain, abhi tez bukhar aur badbudar pani aa raha hai."'
+  base_output: 'डिलीवरी को तीन दिन हुए हैं, अभी तेज़ बुख़ार और बदबूदार पानी आ रहा है। (Devanagari Hindi script — 85.29% CER)'
+  finetuned_output: 'Dlirwi ko teen din hwye hain, abhi tez bukhar aur bdbdar pani aa raha hai. | Triage: RED — Suspected puerperal sepsis; immediate hospital referral (14.47% CER)'
